@@ -1,10 +1,13 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+//import android.R
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
+//import androidx.compose.material3.not
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -12,6 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 /**
  * Week 4 practice — the Weekly Planner from Week 3, made to work.
@@ -31,9 +35,6 @@ import androidx.lifecycle.ViewModel
  *  │  [             Add task             ]      │
  *  └────────────────────────────────────────────┘
  *
- * Part A (TODO 1–5): hoist the list, so the rows and the button can change it.
- * Part B (TODO 6–7): move the list into a ViewModel, so it survives a tab change.
- * Part C (TODO 8–9): two animations that show the user what just happened.
  *
  * Do the TODOs in order. Run it on the emulator after each one.
  */
@@ -47,39 +48,28 @@ private val sampleTasks = listOf(
     Task(3, "Set up the emulator", "1 Dec")
 )
 
-// ---- Part B -----------------------------------------------------------------
-// TODO 6: move the list in here, so it outlives the screen.
-//         val tasks = sampleTasks.toMutableStateList()
-//         Then add the two functions the screen will call:
-//         fun toggle(task: Task)    fun add(title: String)
 class PlannerViewModel : ViewModel() {
+    val tasks = sampleTasks.toMutableStateList()
+    fun toggle(task: Task){
+        tasks[tasks.indexOf(task)] = task.copy(done = !task.done)
+    }
 
+    fun add(title: String){
+        tasks.add(Task(tasks.size+1,title,"5 Dec"))
+    }
 }
 
+
 @Composable
-fun PlannerScreen(modifier: Modifier = Modifier) {
-
-    // TODO 7: take the ViewModel as a parameter instead, and delete TODO 1's line:
-    //         fun PlannerScreen(vm: PlannerViewModel = viewModel(), modifier: Modifier = Modifier)
-    //         Then call vm.toggle(task) and vm.add(...) in place of changing the list here.
-    //         Switch tabs and come back. The list is still there.
-
-    // ---- Part A -------------------------------------------------------------
-    // TODO 1: this list can never change. Hold it as state instead:
-    //         val tasks = remember { sampleTasks.toMutableStateList() }
-    val tasks = remember {sampleTasks.toMutableStateList()}
+fun PlannerScreen( modifier: Modifier = Modifier, vm: PlannerViewModel = viewModel()) {
 
     Column(modifier
         .fillMaxSize()
         .padding(16.dp)) {
 
-        // TODO 3: these numbers are made up. Count them from the list:
-        //         tasks.count { it.done }    tasks.count { !it.done }
-        //         The stats and the list now read the same state. That is why
-        //         the state lives here, above both of them.
         Row(Modifier.fillMaxWidth()) {
-            PlannerStat(tasks.count{ it.done }.toString(), "done", Modifier.weight(1f))
-            PlannerStat(tasks.count{ !it.done }.toString(), "active", Modifier.weight(1f))
+            PlannerStat(vm.tasks.count{it.done}.toString(), "done", Modifier.weight(1f))
+            PlannerStat(vm.tasks.count{!it.done}.toString(), "active", Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(24.dp))
@@ -88,28 +78,14 @@ fun PlannerScreen(modifier: Modifier = Modifier) {
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
 
         LazyColumn(Modifier.weight(1f)) {
-            items(tasks, key = { it.id }) { task ->
-                // TODO 2b: tell the row what a tap should do:
-                //          onToggle = { tasks[tasks.indexOf(task)] = task.copy(done = !task.done) }
-                //
-                // TODO 8: make rows slide into place instead of jumping. Pass the row
-                //         modifier = Modifier.animateItem()
-                //         Tap "Add task". Then delete key = { it.id } above and try again.
-                //         What changed, and why?
-                    PlannerTaskRow(task, onToggle = {
-                        tasks[tasks.indexOf(task)] = task.copy(done = !task.done)
-                    }
+            items(vm.tasks, key = { it.id }) {
+                task -> PlannerTaskRow(task, onToggle = {vm.toggle(task)}
+                , modifier = Modifier.animateItem()
                 )
             }
         }
 
-        // TODO 4: add a task when the button is tapped:
-        //         onClick = { tasks.add(Task(tasks.size + 1, "New task", "5 Dec")) }
-        //         Each id must be different: the list uses it as the key.
-        Button(onClick = { }, modifier = Modifier.fillMaxWidth()) { Text("Add task") }
-
-        // TODO 5: run it. Tick a task and add one. Rotate. Then switch to
-        //         another tab and come back. What happened to your changes, and why?
+        Button(onClick = {vm.add("New Task")}, modifier = Modifier.fillMaxWidth()) { Text("Add task") }
     }
 }
 
@@ -126,29 +102,22 @@ private fun PlannerStat(value: String, label: String, modifier: Modifier = Modif
     }
 }
 
-/** One row: a dot that shows whether it is done, the title, and the date. */
-// TODO 2a: add a parameter  onToggle: () -> Unit  and call it when the row is
-//          tapped: modifier.clickable { onToggle() }
-//          The row does not change the task. It only reports the tap.
-
 @Composable
 private fun PlannerTaskRow(task: Task, modifier: Modifier = Modifier, onToggle: () -> Unit) {
-    // TODO 9: fade the dot's colour when a task is ticked, instead of snapping:
-    //         val dotColour by animateColorAsState(
-    //             if (task.done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-    //         )
-    //         Then use color = dotColour on the dot below.
 
+    val dotColour by animateColorAsState(
+        if (task.done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    )
     Row(
         modifier
             .fillMaxWidth()
-            .clickable { onToggle() }
-            .padding(vertical = 8.dp),
+            .padding(vertical = 8.dp)
+            .clickable { onToggle() },
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             if (task.done) "●" else "○",
-            color = MaterialTheme.colorScheme.primary
+            color = dotColour
         )
         Spacer(Modifier.width(12.dp))
         Text(task.title, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
