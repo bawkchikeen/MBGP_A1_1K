@@ -13,22 +13,31 @@ import java.net.URL
 object UserApi {
 
     // Replace with your own endpoint later, e.g. one you made on mockapi.dog
-    private const val ENDPOINT = "https://jsonplaceholder.typicode.com/users/1"
+    private const val ENDPOINT = "https://m11gzw.mockapi.dog"
     private const val TIMEOUT_MS = 10_000
 
     // Main-safe: switches to the IO thread itself, so it can be called from anywhere.
     suspend fun fetchUser(): User = withContext(Dispatchers.IO) {
-        // TODO 1: open an HttpURLConnection to ENDPOINT.
-        //         Set requestMethod to "GET", and connectTimeout / readTimeout to TIMEOUT_MS.
-        // TODO 2: read connection.inputStream as text.
-        //         Call connection.disconnect() in a finally block.
-        // TODO 3: return parse(body)
-        error("TODO 1–3: fetchUser() is not written yet")
+        val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply{
+            requestMethod = "GET"
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+        }
+        try {
+            val body = connection.getInputStream().bufferedReader().use { it.readText() }
+            parse(body)
+        } finally {
+            connection.disconnect()
+        }
     }
 
     private fun parse(body: String): User {
-        // TODO 4: turn the text into a User with JSONObject(body).
-        //         Read "id", "name", "email", and "city" from inside "address".
-        error("TODO 4: parse() is not written yet")
+        val json = JSONObject(body)
+        return User(
+            id = json.getInt("id"),
+            name = json.getString("name"),
+            email = json.getString("email"),
+            city = json.getJSONObject("address").getString("city")
+        )
     }
 }
