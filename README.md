@@ -1,65 +1,59 @@
-# scaffolding_app — the starting point
+# Week 5 — ViewModel starter
 
-**DX1234 Mobile Game Programming · AY2026 S2**
+**Hand out at the start of the Week 5 lab.** The wiring is done for you.
+The logic is yours to write.
 
-The skeleton handed out in Week 2. It builds, runs, and does almost nothing —
-which is the point. It gives you a project that already works so your first
-week is spent writing your app, not fighting Gradle.
+This is the Week 2 scaffold with five new files. Tab 3 shows **"Loading…"**
+forever until you finish the TODOs. That is expected.
 
-## What is here
+## The files
 
-| | |
-|---|---|
-| A `NavigationBar` with four tabs | `MainActivity.kt` |
-| Tab icons as PNG images | `res/drawable-*dpi/` — see [`ICONS.md`](ICONS.md) |
-| Pages 1–3 | `ui/pages/Pages123.kt` — placeholders |
-| Page 4 | `ui/pages/Page4.kt` — a START button that is **not connected** |
-| Material 3 theme | `ui/theme/` |
+| File | Layer | State |
+|---|---|---|
+| `data/User.kt` | Data | ✅ Complete |
+| `data/UserApi.kt` | Data | ✏️ TODO 1–4: the request and the parsing |
+| `ui/user/UiState.kt` | UI state | ✅ Complete |
+| `ui/user/UserViewModel.kt` | UI state | ✏️ TODO 5–9: start the fetch, set each state |
+| `ui/user/UserScreen.kt` | UI | ✏️ TODO 10–12: skeleton, content, error with Retry |
 
-## What is deliberately missing
+`MainActivity.kt` already shows `UserScreen()` on tab 3.
 
-Everything you are marked on:
+## TODO objectives
 
-- No network call, no coroutines, no loading or error states *(Weeks 5–6)*
-- No list, no reusable row component *(Week 4)*
-- No input, no validation *(Week 6)*
-- No animation *(Week 4)*
-- **The START button on Page 4 does nothing** *(Week 9)*
+1. **TODO 1–4, the data layer.** The request and the parsing. Tab 3 still
+   shows "Loading…": nothing calls `fetchUser()` until the ViewModel does.
+2. **TODO 5–9, the ViewModel.** Run it: tab 3 shows the user's name. Turn on
+   airplane mode and restart the app: it shows your failure message.
+3. **TODO 10–12, the screen.** A real skeleton, all three fields, and a
+   Retry button.
 
-## The START button
+## Where to look
 
-It is a `TODO`, on purpose.
+Each TODO has a code snippet in the Week 5 slides (Coroutines & Networking),
+unless another week is named.
 
-Wiring it to a LibGDX Activity is Assignment 2, and it is taught in the
-**Week 9** session — launching an Activity for a result, getting a value
-back, what to do when there isn't one, and the lifecycle trap that leaks on
-the second launch.
+| TODO | File | Slide |
+|---|---|---|
+| 1–3 | `UserApi.kt` | The request |
+| 4 | `UserApi.kt` | Parsing the response |
+| 5 | `UserViewModel.kt` | Exposing it to Compose |
+| 6 | `UserViewModel.kt` | `viewModelScope` |
+| 7–9 | `UserViewModel.kt` | Putting it together |
+| 9 (the message) | `UserViewModel.kt` | ⚠️ Never show the raw exception |
+| 10 | `UserScreen.kt` | The skeleton |
+| 11 | `UserScreen.kt` | Why `sealed` (the `Ready` branch); Material 3 gives you the look (Week 3) for text styles |
+| 12 | `UserScreen.kt` | ⚠️ Never show the raw exception; Hook up the button (Week 4) for `onRetry` |
 
-Work from those slides rather than guessing. The reference build is
-`generic_app_minigame`.
+## You are done when
 
-## Build
+- [ ] Tab 3 shows a skeleton, then the user's name, email and city
+- [ ] With airplane mode on, it shows a message a user can act on, and **Retry**
+- [ ] Turning airplane mode off and pressing **Retry** loads the user
+- [ ] Rotating the device does not start a new request
+- [ ] Each TODO is its own commit
 
-```bash
-./gradlew installDebug
-```
+## Then make it yours
 
-## Two things already done right
-
-Worth understanding before you change them:
-
-**`rememberSaveable`, not `remember`** — the selected tab survives a rotation.
-Assignment 1 is marked with a rotation.
-
-**`Scaffold`'s padding is applied** — ignore it and your content hides behind
-the navigation bar. This is the most common Week 4 bug.
-
-## First thing to do
-
-```bash
-git init
-git add .
-git commit -m "scaffold builds and runs"
-```
-
-Your commit history is marked. Start it today.
+This fetches **one user**. Your Assignment 1 app needs **your own data**:
+change `User`, `ENDPOINT` and `parse()` to match the API you chose,
+or one you made on [mockapi.dog](https://mockapi.dog/en).

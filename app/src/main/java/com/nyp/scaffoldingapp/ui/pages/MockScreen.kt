@@ -47,6 +47,7 @@ fun MockScreen(modifier: Modifier = Modifier) {
         modifier
             .fillMaxSize()
             .padding(16.dp)
+            .background(Color.LightGray)
     ) {
 
         // ---- 1. Header -------------------------------------------------

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "scaffolding-app"
+rootProject.name = "wk05-viewmodel-starter"
 include(":app")
