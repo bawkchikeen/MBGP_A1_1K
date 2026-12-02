@@ -5,26 +5,34 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.annotation.DrawableRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
+import com.nyp.scaffoldingapp.ui.pages.AppSettings
 
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
  */
-enum class Tab(val label: String, @DrawableRes val icon: Int) {
-    PAGE1("Page 1", R.drawable.ic_home),
-    PAGE2("Page 2", R.drawable.ic_email),
-    PAGE3("Page 3", R.drawable.ic_list),
-    PAGE4("Page 4", R.drawable.ic_star)
+enum class Tab(
+    val label: String,
+    @DrawableRes val icon: Int? = null,
+    val vector: ImageVector? = null
+) {
+    PAGE1("1", R.drawable.ic_home),
+    PAGE2("2", R.drawable.ic_email),
+    PAGE3("3", R.drawable.ic_list),
+    PAGE4("4", R.drawable.ic_star),
+    PAGE5("Settings", vector = Icons.Default.Settings)
 }
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,14 +57,11 @@ fun AppScaffold() {
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
                         icon = {
-                            // Icon() tints the image with the theme colour,
-                            // which is what gives you selected / unselected
-                            // states for free. Use Image() instead if you
-                            // want the picture's own colours.
-                            Icon(
-                                painter = painterResource(tab.icon),
-                                contentDescription = tab.label
-                            )
+                            if (tab.vector != null) {
+                                Icon(imageVector = tab.vector, contentDescription = tab.label)
+                            } else {
+                                Icon(painter = painterResource(tab.icon!!), contentDescription = tab.label)
+                            }
                         },
                         label = { Text(tab.label) }
                     )
@@ -72,6 +77,7 @@ fun AppScaffold() {
                 Tab.PAGE2 -> Page2()
                 Tab.PAGE3 -> UserScreen()
                 Tab.PAGE4 -> Page4()
+                Tab.PAGE5 -> Page5()
             }
         }
     }
