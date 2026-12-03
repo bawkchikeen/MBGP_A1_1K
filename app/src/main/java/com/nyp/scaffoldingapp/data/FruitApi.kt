@@ -13,7 +13,7 @@ data class FruitApiResponse(
 object FruitApi
 {
 
-    private const val ENDPOINT = "https://m11gzw.mockapi.dog"
+    private const val ENDPOINT = "https://smywdm.mockapi.dog"
     private const val TIMEOUT_MS = 10_000
 
     suspend fun fetchFruits(): FruitApiResponse = withContext(Dispatchers.IO) {

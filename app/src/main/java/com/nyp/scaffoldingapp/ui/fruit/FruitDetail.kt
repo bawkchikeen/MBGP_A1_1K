@@ -35,7 +35,7 @@ fun FruitDetail(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        TextButton(onClick = onBack) { Text("← Back to rankings") }
+        TextButton(onClick = onBack) { Text("Back to rankings") }
         Spacer(Modifier.height(8.dp))
 
         if (fruit == null) {
