@@ -6,7 +6,7 @@ data class FruitData(
     val fruits: List<Fruit> = emptyList(),
     val dailyFruitByDate: Map<String, Int> = emptyMap(),
     val currentDate: LocalDate = LocalDate.now(),
-    val votesByDate: Map<String, String> = emptyMap()
+    val votesByFruit: Map<Int, String> = emptyMap()
 )
 
 

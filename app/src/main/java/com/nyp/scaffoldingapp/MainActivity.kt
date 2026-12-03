@@ -18,7 +18,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nyp.scaffoldingapp.ui.fruit.FruitDetail
 import com.nyp.scaffoldingapp.ui.fruit.FruitOfTheDay
+import com.nyp.scaffoldingapp.ui.fruit.FruitRankings
+import com.nyp.scaffoldingapp.ui.login.LoginScreen
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
@@ -40,7 +43,8 @@ enum class Tab(
     PAGE2("2", R.drawable.ic_email),
     PAGE3("3", R.drawable.ic_list),
     PAGE4("4", R.drawable.ic_star),
-    PAGE5("Settings", vector = Icons.Default.Settings)
+    PAGE5("Settings", vector = Icons.Default.Settings),
+    PAGE6("FruitLetter", R.drawable.ic_email)
 }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,50 +57,13 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-//@Composable
-//fun AppScaffold() {
-//    // rememberSaveable, not remember: the selected tab must survive a rotation.
-//    var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
-//
-//    Scaffold(
-//        bottomBar = {
-//            NavigationBar {
-//                Tab.entries.forEach { tab ->
-//                    NavigationBarItem(
-//                        selected = selectedTab == tab,
-//                        onClick = { selectedTab = tab },
-//                        icon = {
-//                            if (tab.vector != null) {
-//                                Icon(imageVector = tab.vector, contentDescription = tab.label)
-//                            } else {
-//                                Icon(painter = painterResource(tab.icon!!), contentDescription = tab.label)
-//                            }
-//                        },
-//                        label = { Text(tab.label) }
-//                    )
-//                }
-//            }
-//        }
-//    ) { padding ->
-//        // Use the padding Scaffold gives you, or your content hides behind
-//        // the navigation bar.
-//        Box(Modifier.padding(padding).fillMaxSize()) {
-//            when (selectedTab) {
-//                Tab.PAGE1 -> Page1()
-//                Tab.PAGE2 -> Page2()
-//                Tab.PAGE3 -> UserScreen()
-//                Tab.PAGE4 -> Page4()
-//                Tab.PAGE5 -> Page5()
-//            }
-//        }
-//    }
-//}
 @Preview(showBackground = true)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppScaffold() {
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
     val fruitViewModel: FruitViewModel = viewModel()
+    var selectedFruitId by rememberSaveable { mutableStateOf<Int?>(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -114,6 +81,7 @@ fun AppScaffold() {
                         selected = selectedTab == tab,
                         onClick = {
                             selectedTab = tab
+                            selectedFruitId = null
                             scope.launch { drawerState.close() }
                         },
                         icon = { TabIcon(tab) },
@@ -145,10 +113,18 @@ fun AppScaffold() {
             Box(Modifier.padding(padding).fillMaxSize()) {
                 when (selectedTab) {
                     Tab.PAGE1 -> FruitOfTheDay(viewModel = fruitViewModel)
-                    Tab.PAGE2 -> Page2()
+                    Tab.PAGE2 -> {
+                        val id = selectedFruitId
+                        if (id == null) {
+                            FruitRankings(onFruitClick = { selectedFruitId = it }, viewModel = fruitViewModel)
+                        } else {
+                            FruitDetail(fruitId = id, onBack = { selectedFruitId = null }, viewModel = fruitViewModel)
+                        }
+                    }
                     Tab.PAGE3 -> UserScreen()
                     Tab.PAGE4 -> Page4()
                     Tab.PAGE5 -> Page5()
+                    Tab.PAGE6 -> LoginScreen()
                 }
             }
         }

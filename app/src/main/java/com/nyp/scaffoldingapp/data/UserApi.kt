@@ -11,7 +11,7 @@ import java.net.URL
  * The ViewModel calls fetchUser(); it never sees a URL or a connection.
  */
 object UserApi {
-    private const val ENDPOINT = "https://m11gzw.mockapi.dog"
+    private const val ENDPOINT = "https://smywdm.mockapi.dog"
     private const val TIMEOUT_MS = 10_000
 
     // Main-safe: switches to the IO thread itself, so it can be called from anywhere.

@@ -143,14 +143,14 @@ private fun FOTDContent(
         FruitCard(fruit)
         Spacer(Modifier.height(24.dp))
 
-        val selectedVote = data.votesByDate[dateKey]
+        val selectedVote = data.votesByFruit[fruitId]
 
         VoteSection(
             fruit = fruit,
             selectedVote = selectedVote,
             pendingVote = pendingVote,
-            onLike = {viewModel.vote(fruit.id, "like")},
-            onDislike = {viewModel.vote(fruit.id, "dislike")}
+            onLike = {viewModel.voteOnFruit(fruit.id, "like")},
+            onDislike = {viewModel.voteOnFruit(fruit.id, "dislike")}
         )
         Spacer(Modifier.height(24.dp))
         CommentSection(
@@ -218,7 +218,7 @@ private fun ErrorMessage(
 }
 // Components
 @Composable
-private fun FruitCard(
+internal fun FruitCard(
     fruit: Fruit, modifier: Modifier = Modifier
 )
 {
@@ -263,7 +263,7 @@ private fun FruitCard(
 
 // VOTING SECTION
 @Composable
-private fun VoteSection(
+internal fun VoteSection(
     fruit: Fruit,
     selectedVote: String?,
     pendingVote: String?,
@@ -334,7 +334,7 @@ private fun VoteSection(
 
 // COMMENT SECTION
 @Composable
-private fun CommentSection(
+internal fun CommentSection(
     fruit: Fruit,
     onAddComment: (String) -> Unit,
     modifier: Modifier = Modifier

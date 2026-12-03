@@ -49,20 +49,19 @@ class FruitViewModel : ViewModel()
             {
                 val response = FruitApi.fetchFruits()
 
-                val savedVotes = previousData?.votesByDate ?: emptyMap()
+                val savedVotes = previousData?.votesByFruit ?: emptyMap()
 
                 //Apply locally saved votes (remove when using real server)
                 val updatedFruits = applyLocalVotes(
                     fruits = response.fruits,
-                    dailyFruitByDate = response.dailyFruitByDate,
-                    votesByDate = savedVotes
+                    votesByFruit = savedVotes
                 )
 
                 val newData = FruitData(
                     fruits = updatedFruits,
                     dailyFruitByDate = response.dailyFruitByDate,
                     currentDate = LocalDate.now(),
-                    votesByDate = savedVotes
+                    votesByFruit = savedVotes
                 )
                 _state.value = FruitUiState.Ready(newData)
             }
@@ -117,55 +116,58 @@ class FruitViewModel : ViewModel()
         }
     }
 
-    // Vote like or dislike
-    fun vote(fruitId: Int, vote: String)
+    // Vote on any fruit tracked per fruit
+    fun voteOnFruit(fruitId: Int, vote: String)
     {
-        val current = when (val currentData = _state.value) {
-            is FruitUiState.Ready -> currentData.data
-            is FruitUiState.Loading -> currentData.previousData
-            is FruitUiState.Failed -> currentData.previousData
+        val current = when (val s = _state.value) {
+            is FruitUiState.Ready -> s.data
+            is FruitUiState.Loading -> s.previousData
+            is FruitUiState.Failed -> s.previousData
         } ?: return
 
-        val date = current.currentDate.toString()
-        val previousVote = current.votesByDate[date]
+        val previousVote = current.votesByFruit[fruitId]
 
-        // Dont count the same vote twice
+        // Don't submit the same vote again
         if (previousVote == vote) return
         // If still trying to vote return
-        val pendingKey = "$fruitId-$date"
         if (_pendingVote.value != null) return
 
         viewModelScope.launch {
             _pendingVote.value = vote
             _voteError.value = null
-            try
-            {
-                // Send vote to API first
+
+            try {
+                // Submit the vote to the API first
                 FruitApi.submitVote(
-                    userId = "user_001", fruitId = fruitId, date = date, vote = vote
+                    userId = "user_001",
+                    fruitId = fruitId,
+                    date = current.currentDate.toString(),
+                    vote = vote
                 )
-                // Only update the UI after successful submission
+
+                // Only update local counts if the POST succeeds
                 updateData { data ->
-                    val oldVote = data.votesByDate[date]
-                    // map goes through every item in a list and creates a new list based on what is returned for each item. (foreach loop? kinda)
-                    val updatedFruits = current.fruits.map { fruit ->
-                        if (fruit.id == fruitId) // if current fruit is the one selected
-                        {
+                    val oldVote = data.votesByFruit[fruitId]
+                    // map goes through every item in a list and creates a new list based on what is returned for each item.
+                    // (foreach loop? kinda)
+                    val updatedFruits = data.fruits.map { fruit ->
+                        if (fruit.id == fruitId) {// if current fruit is the one selected
                             // return a copy with updated votes from user
-                            fruit.copy( // add a like/dislike as needed (remove previous vote from the calculation so no double votes)
-                                likes = fruit.likes + (if (vote == "like") 1 else 0) - (if (previousVote == "like") 1 else 0),
-                                dislikes = fruit.dislikes + (if (vote == "dislike") 1 else 0) - (if (previousVote == "dislike") 1 else 0)
+                            fruit.copy(// add a like/dislike as needed (remove previous vote from the calculation so no double votes)
+                                likes = fruit.likes + (if (vote == "like") 1 else 0) - (if (oldVote == "like") 1 else 0),
+                                dislikes = fruit.dislikes + (if (vote == "dislike") 1 else 0) - (if (oldVote == "dislike") 1 else 0)
                             )
-                        }
-                        else //else just return same fruit
-                        {
+                        } else { //else just return same fruit
                             fruit
                         }
-                    } //update fruits list with new data, + adds an entry to votesByDate, if date already exists replace entry
-                    data.copy(
-                        fruits = updatedFruits, votesByDate = data.votesByDate + (date to vote)
+                    }
+
+                    data.copy(//update fruits list with new data, + adds an entry to votesByFruit, if vote already exists replace entry
+                        fruits = updatedFruits,
+                        votesByFruit = data.votesByFruit + (fruitId to vote)
                     )
                 }
+
             }
             catch (e: SocketTimeoutException)
             {
@@ -187,7 +189,6 @@ class FruitViewModel : ViewModel()
             }
         }
     }
-
 
     // Add a comment to a fruit
     fun addComment(fruitId: Int, text: String)
@@ -221,38 +222,17 @@ class FruitViewModel : ViewModel()
     //Temporary Helper function to apply local votes, remove when using actual server
     private fun applyLocalVotes(
         fruits: List<Fruit>,
-        dailyFruitByDate: Map<String, Int>,
-        votesByDate: Map<String, String>
+        votesByFruit: Map<Int, String>
     ): List<Fruit> {
 
-        var updatedFruits = fruits
+        return fruits.map { fruit ->
+            val vote = votesByFruit[fruit.id]
 
-        votesByDate.forEach { (date, vote) ->
-            // Find which fruit was assigned to this date
-            val fruitId = dailyFruitByDate[date]
-                ?: runCatching { //runs code and catches exceptions
-                    val parsedDate = LocalDate.parse(date)
-                    val index = Math.floorMod(
-                        parsedDate.toEpochDay(),
-                        fruits.size.toLong()
-                    ).toInt()
-
-                    fruits[index].id
-                }.getOrNull()
-
-            if (fruitId != null) {
-                updatedFruits = updatedFruits.map { fruit ->
-                    if (fruit.id == fruitId) {
-                        fruit.copy(
-                            likes = fruit.likes + (if (vote == "like") 1 else 0),
-                            dislikes = fruit.dislikes + (if (vote == "dislike") 1 else 0)
-                        )
-                    } else {
-                        fruit
-                    }
-                }
+            when (vote) {
+                "like" -> fruit.copy(likes = fruit.likes + 1)
+                "dislike" -> fruit.copy(dislikes = fruit.dislikes + 1)
+                else -> fruit
             }
         }
-        return updatedFruits
     }
 }
