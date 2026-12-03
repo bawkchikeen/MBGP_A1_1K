@@ -73,13 +73,14 @@ private fun Skeleton() {
         }
     }
 }
+
 @Composable
 private fun UserContent(user: User) {
     Column(modifier =  Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally)
     {
-        Row(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(),) {
             Column(modifier =  Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant),
                 verticalArrangement = Arrangement.Top,
                 horizontalAlignment = Alignment.CenterHorizontally) {
