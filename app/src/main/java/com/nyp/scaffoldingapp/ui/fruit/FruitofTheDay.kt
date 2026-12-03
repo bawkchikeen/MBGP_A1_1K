@@ -143,14 +143,14 @@ private fun FOTDContent(
         FruitCard(fruit)
         Spacer(Modifier.height(24.dp))
 
-        val selectedVote = data.votesByDate[dateKey]
+        val selectedVote = data.votesByFruit[fruitId]
 
         VoteSection(
             fruit = fruit,
             selectedVote = selectedVote,
             pendingVote = pendingVote,
-            onLike = {viewModel.vote(fruit.id, "like")},
-            onDislike = {viewModel.vote(fruit.id, "dislike")}
+            onLike = {viewModel.voteOnFruit(fruit.id, "like")},
+            onDislike = {viewModel.voteOnFruit(fruit.id, "dislike")}
         )
         Spacer(Modifier.height(24.dp))
         CommentSection(

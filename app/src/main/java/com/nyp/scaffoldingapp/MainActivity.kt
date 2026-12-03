@@ -116,9 +116,9 @@ fun AppScaffold() {
                     Tab.PAGE2 -> {
                         val id = selectedFruitId
                         if (id == null) {
-                            FruitRankings(onFruitClick = { selectedFruitId = it })
+                            FruitRankings(onFruitClick = { selectedFruitId = it }, viewModel = fruitViewModel)
                         } else {
-                            FruitDetail(fruitId = id, onBack = { selectedFruitId = null })
+                            FruitDetail(fruitId = id, onBack = { selectedFruitId = null }, viewModel = fruitViewModel)
                         }
                     }
                     Tab.PAGE3 -> UserScreen()

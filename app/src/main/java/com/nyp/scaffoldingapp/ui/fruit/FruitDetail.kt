@@ -18,7 +18,7 @@ fun FruitDetail(
     viewModel: FruitViewModel = viewModel()
 ) {
     val state by viewModel.state.collectAsState()
-
+    val pendingVote by viewModel.pendingVote.collectAsState()
     // Phone back button/gesture returns to the rankings
     BackHandler(onBack = onBack)
 
@@ -47,6 +47,7 @@ fun FruitDetail(
             VoteSection(
                 fruit = fruit,
                 selectedVote = data?.votesByFruit?.get(fruit.id),
+                pendingVote = pendingVote,
                 onLike = { viewModel.voteOnFruit(fruit.id, "like") },
                 onDislike = { viewModel.voteOnFruit(fruit.id, "dislike") }
             )
