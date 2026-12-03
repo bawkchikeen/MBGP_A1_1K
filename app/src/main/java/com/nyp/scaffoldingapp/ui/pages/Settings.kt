@@ -56,9 +56,6 @@ fun Page5(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .padding(20.dp)
     ) {
-        Text("Settings", style = MaterialTheme.typography.headlineLarge)
-        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-        Spacer(Modifier.height(24.dp))
 
         Text("Appearance", style = MaterialTheme.typography.titleLarge)
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -100,7 +97,7 @@ fun Page5(modifier: Modifier = Modifier) {
                         sliderState = sliderState,
                         thumbTrackGapSize = 0.dp,
 
-                    )
+                        )
                 }
             )
             Text("150%")

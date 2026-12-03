@@ -1,4 +1,7 @@
 package com.nyp.scaffoldingapp
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material3.ExperimentalMaterial3Api
+import kotlinx.coroutines.launch
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,6 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
@@ -44,41 +49,107 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+//@Composable
+//fun AppScaffold() {
+//    // rememberSaveable, not remember: the selected tab must survive a rotation.
+//    var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+//
+//    Scaffold(
+//        bottomBar = {
+//            NavigationBar {
+//                Tab.entries.forEach { tab ->
+//                    NavigationBarItem(
+//                        selected = selectedTab == tab,
+//                        onClick = { selectedTab = tab },
+//                        icon = {
+//                            if (tab.vector != null) {
+//                                Icon(imageVector = tab.vector, contentDescription = tab.label)
+//                            } else {
+//                                Icon(painter = painterResource(tab.icon!!), contentDescription = tab.label)
+//                            }
+//                        },
+//                        label = { Text(tab.label) }
+//                    )
+//                }
+//            }
+//        }
+//    ) { padding ->
+//        // Use the padding Scaffold gives you, or your content hides behind
+//        // the navigation bar.
+//        Box(Modifier.padding(padding).fillMaxSize()) {
+//            when (selectedTab) {
+//                Tab.PAGE1 -> Page1()
+//                Tab.PAGE2 -> Page2()
+//                Tab.PAGE3 -> UserScreen()
+//                Tab.PAGE4 -> Page4()
+//                Tab.PAGE5 -> Page5()
+//            }
+//        }
+//    }
+//}
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppScaffold() {
-    // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(modifier = Modifier.width(260.dp)) {
+                Text(
+                    "Menu",
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(24.dp)
+                )
                 Tab.entries.forEach { tab ->
-                    NavigationBarItem(
+                    NavigationDrawerItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
-                        icon = {
-                            if (tab.vector != null) {
-                                Icon(imageVector = tab.vector, contentDescription = tab.label)
-                            } else {
-                                Icon(painter = painterResource(tab.icon!!), contentDescription = tab.label)
-                            }
+                        onClick = {
+                            selectedTab = tab
+                            scope.launch { drawerState.close() }
                         },
-                        label = { Text(tab.label) }
+                        icon = { TabIcon(tab) },
+                        label = { Text(tab.label) },
+                        modifier = Modifier.padding(horizontal = 12.dp)
                     )
                 }
             }
         }
-    ) { padding ->
-        // Use the padding Scaffold gives you, or your content hides behind
-        // the navigation bar.
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when (selectedTab) {
-                Tab.PAGE1 -> Page1()
-                Tab.PAGE2 -> Page2()
-                Tab.PAGE3 -> UserScreen()
-                Tab.PAGE4 -> Page4()
-                Tab.PAGE5 -> Page5()
+    ) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    expandedHeight = 32.dp,
+                    title = { Text(selectedTab.label, style = MaterialTheme.typography.titleMedium) },
+                    navigationIcon = {
+                        IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                            Icon(Icons.Default.Menu, contentDescription = "Open menu")
+                        }
+                    }
+                )
+            }
+        ) { padding ->
+            Box(Modifier.padding(padding).fillMaxSize()) {
+                when (selectedTab) {
+                    Tab.PAGE1 -> Page1()
+                    Tab.PAGE2 -> Page2()
+                    Tab.PAGE3 -> UserScreen()
+                    Tab.PAGE4 -> Page4()
+                    Tab.PAGE5 -> Page5()
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun TabIcon(tab: Tab) {
+    if (tab.vector != null) {
+        Icon(imageVector = tab.vector, contentDescription = tab.label, modifier = Modifier.size(24.dp))
+    } else {
+        Icon(painter = painterResource(tab.icon!!), contentDescription = tab.label, modifier = Modifier.size(24.dp))
     }
 }
