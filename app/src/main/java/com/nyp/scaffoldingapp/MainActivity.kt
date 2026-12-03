@@ -25,7 +25,10 @@ import com.nyp.scaffoldingapp.ui.login.LoginScreen
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
-import com.nyp.scaffoldingapp.ui.pages.AppSettings
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.ui.fruit.FruitViewModel
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
@@ -36,7 +39,7 @@ enum class Tab(
     @DrawableRes val icon: Int? = null,
     val vector: ImageVector? = null
 ) {
-    PAGE1("FruitOTD", R.drawable.ic_home),
+    PAGE1("Fruit Of The Day", R.drawable.ic_home),
     PAGE2("2", R.drawable.ic_email),
     PAGE3("3", R.drawable.ic_list),
     PAGE4("4", R.drawable.ic_star),
@@ -54,10 +57,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Preview(showBackground = true)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppScaffold() {
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    val fruitViewModel: FruitViewModel = viewModel()
     var selectedFruitId by rememberSaveable { mutableStateOf<Int?>(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -90,11 +95,16 @@ fun AppScaffold() {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    expandedHeight = 32.dp,
-                    title = { Text(selectedTab.label, style = MaterialTheme.typography.titleMedium) },
+                    expandedHeight = 52.dp,
+                    title = { Text(selectedTab.label, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) },
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
                             Icon(Icons.Default.Menu, contentDescription = "Open menu")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = {fruitViewModel.load()}) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                         }
                     }
                 )
@@ -102,7 +112,7 @@ fun AppScaffold() {
         ) { padding ->
             Box(Modifier.padding(padding).fillMaxSize()) {
                 when (selectedTab) {
-                    Tab.PAGE1 -> FruitOfTheDay()
+                    Tab.PAGE1 -> FruitOfTheDay(viewModel = fruitViewModel)
                     Tab.PAGE2 -> {
                         val id = selectedFruitId
                         if (id == null) {

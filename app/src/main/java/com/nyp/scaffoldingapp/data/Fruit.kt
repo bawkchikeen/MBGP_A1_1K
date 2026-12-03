@@ -24,5 +24,6 @@ data class Fruit (
     val description:String,
     val likes:Int,
     val dislikes:Int,
+    val emoji:String,
     val comments:List<FruitComment>
 )
