@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import com.nyp.scaffoldingapp.ui.pages.AppSettings
+import com.nyp.scaffoldingapp.ui.pages.isAppDark
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
@@ -43,7 +44,7 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun ScaffoldingTheme(
-    darkTheme: Boolean = AppSettings.darkMode,
+    darkTheme: Boolean = isAppDark(),
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = AppSettings.dynamicColor,
     content: @Composable () -> Unit

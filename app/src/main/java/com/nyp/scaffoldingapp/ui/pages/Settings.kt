@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Slider
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -36,15 +37,16 @@ import kotlin.math.roundToInt
  * recomposes when it changes.
  */
 object AppSettings {
+    var useSystemTheme by mutableStateOf(true)
     var darkMode by mutableStateOf(false)
-
     var dynamicColor by mutableStateOf(false)
-
     var textScale by mutableStateOf(1f)
-
     var notifications by mutableStateOf(true)
 }
 
+@Composable
+fun isAppDark(): Boolean =
+    if (AppSettings.useSystemTheme) isSystemInDarkTheme() else AppSettings.darkMode
 /**
  * The Settings page.
  */
@@ -60,9 +62,16 @@ fun Page5(modifier: Modifier = Modifier) {
         Text("Appearance", style = MaterialTheme.typography.titleLarge)
         HorizontalDivider(Modifier.padding(vertical = 8.dp))
         SettingSwitchRow(
+            label = "Use device theme",
+            checked = AppSettings.useSystemTheme,
+            onCheckedChange = { AppSettings.useSystemTheme = it }
+        )
+
+        SettingSwitchRow(
             label = "Dark mode",
-            checked = AppSettings.darkMode,
-            onCheckedChange = { AppSettings.darkMode = it }
+            checked = isAppDark(),
+            onCheckedChange = { AppSettings.darkMode = it },
+            enabled = !AppSettings.useSystemTheme
         )
 
         SettingSwitchRow(
@@ -115,22 +124,42 @@ fun Page5(modifier: Modifier = Modifier) {
 }
 
 /** One setting: a label that flexes, and a switch. Reports changes, owns no state. */
+//@Composable
+//private fun SettingSwitchRow(
+//    label: String,
+//    checked: Boolean,
+//    onCheckedChange: (Boolean) -> Unit,
+//    modifier: Modifier = Modifier
+//) {
+//    Row(
+//        modifier
+//            .fillMaxWidth()
+//            .clickable { onCheckedChange(!checked) }
+//            .padding(vertical = 3.dp),
+//        verticalAlignment = Alignment.CenterVertically
+//    ) {
+//        Text(label, Modifier.weight(1f))
+//        Switch(checked = checked, onCheckedChange = onCheckedChange)
+//    }
+//}
+
 @Composable
 private fun SettingSwitchRow(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
 ) {
     Row(
         modifier
             .fillMaxWidth()
-            .clickable { onCheckedChange(!checked) }
+            .clickable(enabled = enabled) { onCheckedChange(!checked) }
             .padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(label, Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
     }
 }
 
