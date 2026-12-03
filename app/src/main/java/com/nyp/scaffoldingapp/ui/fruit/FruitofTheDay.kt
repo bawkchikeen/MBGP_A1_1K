@@ -205,7 +205,7 @@ private fun ErrorMessage(
 }
 // Components
 @Composable
-private fun FruitCard(
+internal fun FruitCard(
     fruit: Fruit, modifier: Modifier = Modifier
 )
 {
@@ -258,7 +258,7 @@ private fun FruitCard(
 
 // VOTING SECTION
 @Composable
-private fun VoteSection(
+internal fun VoteSection(
     fruit: Fruit,
     selectedVote: String?,
     onLike: () -> Unit,
@@ -318,7 +318,7 @@ private fun VoteSection(
 
 // COMMENT SECTION
 @Composable
-private fun CommentSection(
+internal fun CommentSection(
     fruit: Fruit,
     onAddComment: (String) -> Unit,
     modifier: Modifier = Modifier

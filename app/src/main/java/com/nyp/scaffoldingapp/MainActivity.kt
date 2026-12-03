@@ -18,7 +18,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nyp.scaffoldingapp.ui.fruit.FruitDetail
 import com.nyp.scaffoldingapp.ui.fruit.FruitOfTheDay
+import com.nyp.scaffoldingapp.ui.fruit.FruitRankings
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
@@ -93,6 +95,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppScaffold() {
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var selectedFruitId by rememberSaveable { mutableStateOf<Int?>(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -110,6 +113,7 @@ fun AppScaffold() {
                         selected = selectedTab == tab,
                         onClick = {
                             selectedTab = tab
+                            selectedFruitId = null
                             scope.launch { drawerState.close() }
                         },
                         icon = { TabIcon(tab) },
@@ -136,7 +140,14 @@ fun AppScaffold() {
             Box(Modifier.padding(padding).fillMaxSize()) {
                 when (selectedTab) {
                     Tab.PAGE1 -> FruitOfTheDay()
-                    Tab.PAGE2 -> Page2()
+                    Tab.PAGE2 -> {
+                        val id = selectedFruitId
+                        if (id == null) {
+                            FruitRankings(onFruitClick = { selectedFruitId = it })
+                        } else {
+                            FruitDetail(fruitId = id, onBack = { selectedFruitId = null })
+                        }
+                    }
                     Tab.PAGE3 -> UserScreen()
                     Tab.PAGE4 -> Page4()
                     Tab.PAGE5 -> Page5()

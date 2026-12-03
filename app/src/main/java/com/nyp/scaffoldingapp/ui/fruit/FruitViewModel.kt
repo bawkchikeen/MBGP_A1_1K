@@ -40,7 +40,8 @@ class FruitViewModel : ViewModel()
                     fruits = response.fruits,
                     dailyFruitByDate = response.dailyFruitByDate,
                     currentDate = LocalDate.now(),
-                    votesByDate = previousData?.votesByDate ?: emptyMap()
+                    votesByDate = previousData?.votesByDate ?: emptyMap(),
+//                    votesByFruit = previousData?.votesByFruit ?: emptyMap()
                 )
                 _state.value = FruitUiState.Ready(newData)
             }
@@ -131,7 +132,35 @@ class FruitViewModel : ViewModel()
             )
         }
     }
+    // Vote on any fruit from the detail page (tracked per fruit, not per date)
+    fun voteOnFruit(fruitId: Int, vote: String)
+    {
+        val current = when (val s = _state.value) {
+            is FruitUiState.Ready -> s.data
+            is FruitUiState.Loading -> s.previousData
+            is FruitUiState.Failed -> s.previousData
+        } ?: return
 
+        val previousVote = current.votesByFruit[fruitId]
+        if (previousVote == vote) return
+
+        val updatedFruits = current.fruits.map { fruit ->
+            if (fruit.id == fruitId)
+            {
+                fruit.copy(
+                    likes = fruit.likes + (if (vote == "like") 1 else 0) - (if (previousVote == "like") 1 else 0),
+                    dislikes = fruit.dislikes + (if (vote == "dislike") 1 else 0) - (if (previousVote == "dislike") 1 else 0)
+                )
+            }
+            else fruit
+        }
+        updateData { data ->
+            data.copy(
+                fruits = updatedFruits,
+                votesByFruit = data.votesByFruit + (fruitId to vote)
+            )
+        }
+    }
     // Add a comment to a fruit
     fun addComment(fruitId: Int, text: String)
     {
