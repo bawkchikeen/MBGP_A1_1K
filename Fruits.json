@@ -6,6 +6,7 @@
       "name": "Strawberry",
       "category": "Berry",
       "description": "Sweet, juicy and a classic favourite.",
+      "emoji": "🍓",
       "likes": 128,
       "dislikes": 12,
       "comments": [
@@ -26,16 +27,17 @@
       "name": "Mango",
       "category": "Tropical",
       "description": "A deliciously sweet tropical fruit.",
+      "emoji": "🥭",
       "likes": 215,
       "dislikes": 18,
       "comments": [
         {
-          "id": 3,
+          "id": 1,
           "username": "TropicalFan",
           "text": "Nothing beats a ripe mango."
         },
         {
-          "id": 4,
+          "id": 2,
           "username": "FruitFan23",
           "text": "Best fruit for smoothies!"
         }
@@ -46,11 +48,12 @@
       "name": "Watermelon",
       "category": "Melon",
       "description": "Refreshing, crisp and full of water.",
+      "emoji": "🍉",
       "likes": 96,
       "dislikes": 25,
       "comments": [
         {
-          "id": 5,
+          "id": 1,
           "username": "SummerDays",
           "text": "Perfect for hot weather."
         }
@@ -61,11 +64,12 @@
       "name": "Pineapple",
       "category": "Tropical",
       "description": "Tangy, sweet and slightly acidic.",
+      "emoji": "🍍",
       "likes": 74,
       "dislikes": 31,
       "comments": [
         {
-          "id": 6,
+          "id": 1,
           "username": "PineappleFan",
           "text": "Love it on its own!"
         }
@@ -76,11 +80,12 @@
       "name": "Apple",
       "category": "Pome",
       "description": "Crunchy, refreshing and available in many varieties.",
+      "emoji": "🍎",
       "likes": 110,
       "dislikes": 9,
       "comments": [
         {
-          "id": 7,
+          "id": 1,
           "username": "HealthyEater",
           "text": "An everyday classic."
         }
@@ -91,13 +96,551 @@
       "name": "Dragon Fruit",
       "category": "Tropical",
       "description": "A mildly sweet fruit with a unique appearance.",
+      "emoji": "🌺",
       "likes": 53,
       "dislikes": 16,
       "comments": [
         {
-          "id": 8,
+          "id": 1,
           "username": "CuriousEater",
           "text": "Looks amazing but I wish it had more flavour."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Banana",
+      "category": "Tropical",
+      "description": "Soft, creamy and naturally sweet.",
+      "emoji": "🍌",
+      "likes": 187,
+      "dislikes": 14,
+      "comments": [
+        {
+          "id": 1,
+          "username": "BananaBread",
+          "text": "Perfect breakfast fruit."
+        },
+        {
+          "id": 2,
+          "username": "FruitDebater",
+          "text": "Great taste, but the texture isn't for everyone."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Orange",
+      "category": "Citrus",
+      "description": "A juicy citrus fruit with a refreshing tang.",
+      "emoji": "🍊",
+      "likes": 143,
+      "dislikes": 8,
+      "comments": [
+        {
+          "id": 1,
+          "username": "VitaminC",
+          "text": "Fresh orange juice is unbeatable."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Grapes",
+      "category": "Berry",
+      "description": "Small, juicy fruits that come in sweet and tart varieties.",
+      "emoji": "🍇",
+      "likes": 92,
+      "dislikes": 11,
+      "comments": []
+    },
+    {
+      "id": 10,
+      "name": "Blueberry",
+      "category": "Berry",
+      "description": "Tiny berries packed with a sweet and slightly tart flavour.",
+      "emoji": "🫐",
+      "likes": 105,
+      "dislikes": 7,
+      "comments": [
+        {
+          "id": 1,
+          "username": "BerryCollector",
+          "text": "I add these to almost everything."
+        },
+        {
+          "id": 2,
+          "username": "SnackTime",
+          "text": "Much better when eaten chilled."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Kiwi",
+      "category": "Berry",
+      "description": "A tangy fruit with bright green flesh and tiny black seeds.",
+      "emoji": "🥝",
+      "likes": 68,
+      "dislikes": 29,
+      "comments": [
+        {
+          "id": 1,
+          "username": "KiwiFan",
+          "text": "The sourness is what makes it great."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Papaya",
+      "category": "Tropical",
+      "description": "A soft tropical fruit with a mellow sweetness.",
+      "emoji": "🥭",
+      "likes": 42,
+      "dislikes": 38,
+      "comments": []
+    },
+    {
+      "id": 13,
+      "name": "Peach",
+      "category": "Stone Fruit",
+      "description": "A fragrant fruit with soft flesh and a sweet flavour.",
+      "emoji": "🍑",
+      "likes": 119,
+      "dislikes": 13,
+      "comments": [
+        {
+          "id": 1,
+          "username": "SummerDays",
+          "text": "A perfectly ripe peach is incredible."
+        },
+        {
+          "id": 2,
+          "username": "FruitFan23",
+          "text": "Peach cobbler is one of my favourite desserts."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Cherry",
+      "category": "Stone Fruit",
+      "description": "Small, juicy fruits with a sweet or tart flavour.",
+      "emoji": "🍒",
+      "likes": 156,
+      "dislikes": 10,
+      "comments": [
+        {
+          "id": 1,
+          "username": "CherryPicker",
+          "text": "I could eat an entire bowl."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Pear",
+      "category": "Pome",
+      "description": "A mildly sweet fruit with a soft, grainy texture.",
+      "emoji": "🍐",
+      "likes": 57,
+      "dislikes": 22,
+      "comments": []
+    },
+    {
+      "id": 16,
+      "name": "Lemon",
+      "category": "Citrus",
+      "description": "A sharply sour citrus fruit often used in drinks and cooking.",
+      "emoji": "🍋",
+      "likes": 31,
+      "dislikes": 64,
+      "comments": [
+        {
+          "id": 1,
+          "username": "SourPower",
+          "text": "Nobody eats lemons by themselves, right?"
+        },
+        {
+          "id": 2,
+          "username": "KitchenExpert",
+          "text": "Still essential for so many recipes."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Avocado",
+      "category": "Berry",
+      "description": "A creamy fruit with a mild flavour and rich texture.",
+      "emoji": "🥑",
+      "likes": 88,
+      "dislikes": 42,
+      "comments": [
+        {
+          "id": 1,
+          "username": "ToastLover",
+          "text": "Avocado toast is the best."
+        },
+        {
+          "id": 2,
+          "username": "FruitDebater",
+          "text": "Does this even count as a fruit?"
+        },
+        {
+          "id": 3,
+          "username": "HealthyEater",
+          "text": "Definitely underrated."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Coconut",
+      "category": "Tropical",
+      "description": "A tropical fruit with refreshing water and rich white flesh.",
+      "emoji": "🥥",
+      "likes": 63,
+      "dislikes": 19,
+      "comments": []
+    },
+    {
+      "id": 19,
+      "name": "Pomegranate",
+      "category": "Berry",
+      "description": "A fruit filled with crunchy, juicy seeds.",
+      "emoji": "🍎",
+      "likes": 81,
+      "dislikes": 17,
+      "comments": [
+        {
+          "id": 1,
+          "username": "SeedLover",
+          "text": "The seeds are delicious but messy to eat."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Lychee",
+      "category": "Tropical",
+      "description": "A fragrant fruit with translucent, sweet flesh.",
+      "emoji": "🍒",
+      "likes": 174,
+      "dislikes": 6,
+      "comments": [
+        {
+          "id": 1,
+          "username": "TropicalFan",
+          "text": "One of my favourite fruits ever."
+        },
+        {
+          "id": 2,
+          "username": "SummerDays",
+          "text": "Even better when served cold."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Durian",
+      "category": "Tropical",
+      "description": "A famously pungent fruit with rich, custard-like flesh.",
+      "emoji": "🍈",
+      "likes": 97,
+      "dislikes": 112,
+      "comments": [
+        {
+          "id": 1,
+          "username": "DurianKing",
+          "text": "The smell is worth it. Best fruit ever."
+        },
+        {
+          "id": 2,
+          "username": "NoThanks",
+          "text": "I can smell this description already."
+        },
+        {
+          "id": 3,
+          "username": "FoodExplorer",
+          "text": "You either love it or hate it."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Rambutan",
+      "category": "Tropical",
+      "description": "A hairy tropical fruit with sweet, juicy flesh.",
+      "emoji": "🍒",
+      "likes": 72,
+      "dislikes": 8,
+      "comments": []
+    },
+    {
+      "id": 23,
+      "name": "Passion Fruit",
+      "category": "Tropical",
+      "description": "A fragrant fruit with tangy pulp and crunchy seeds.",
+      "emoji": "🍈",
+      "likes": 59,
+      "dislikes": 27,
+      "comments": [
+        {
+          "id": 1,
+          "username": "TartTreats",
+          "text": "Amazing in juice and desserts."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Guava",
+      "category": "Tropical",
+      "description": "A fragrant fruit with sweet flesh and edible seeds.",
+      "emoji": "🍐",
+      "likes": 48,
+      "dislikes": 15,
+      "comments": []
+    },
+    {
+      "id": 25,
+      "name": "Plum",
+      "category": "Stone Fruit",
+      "description": "A juicy fruit that can range from sweet to pleasantly tart.",
+      "emoji": "🍑",
+      "likes": 66,
+      "dislikes": 21,
+      "comments": [
+        {
+          "id": 1,
+          "username": "FruitFan23",
+          "text": "Underrated fruit, especially the darker varieties."
+        },
+        {
+          "id": 2,
+          "username": "SnackTime",
+          "text": "I prefer them when they're slightly sour."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Apricot",
+      "category": "Stone Fruit",
+      "description": "A small golden fruit with a delicate sweet-tart flavour.",
+      "emoji": "🍑",
+      "likes": 39,
+      "dislikes": 12,
+      "comments": []
+    },
+    {
+      "id": 27,
+      "name": "Grapefruit",
+      "category": "Citrus",
+      "description": "A large citrus fruit with a distinctive bittersweet flavour.",
+      "emoji": "🍊",
+      "likes": 26,
+      "dislikes": 71,
+      "comments": [
+        {
+          "id": 1,
+          "username": "CitrusFan",
+          "text": "The bitterness is actually refreshing."
+        },
+        {
+          "id": 2,
+          "username": "SweetTooth",
+          "text": "Too bitter for my taste."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Mandarin",
+      "category": "Citrus",
+      "description": "A small, easy-to-peel citrus fruit with sweet segments.",
+      "emoji": "🍊",
+      "likes": 134,
+      "dislikes": 5,
+      "comments": [
+        {
+          "id": 1,
+          "username": "SnackTime",
+          "text": "So convenient to bring to school."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Jackfruit",
+      "category": "Tropical",
+      "description": "A large tropical fruit with sweet, fragrant yellow flesh.",
+      "emoji": "🍈",
+      "likes": 45,
+      "dislikes": 33,
+      "comments": []
+    },
+    {
+      "id": 30,
+      "name": "Starfruit",
+      "category": "Tropical",
+      "description": "A crisp fruit that forms a star shape when sliced.",
+      "emoji": "⭐",
+      "likes": 61,
+      "dislikes": 18,
+      "comments": [
+        {
+          "id": 1,
+          "username": "CuriousEater",
+          "text": "It looks so cool when sliced!"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Blackberry",
+      "category": "Berry",
+      "description": "A dark berry with a juicy and slightly tart flavour.",
+      "emoji": "🫐",
+      "likes": 84,
+      "dislikes": 9,
+      "comments": [
+        {
+          "id": 1,
+          "username": "BerryCollector",
+          "text": "Blackberries deserve more attention."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Raspberry",
+      "category": "Berry",
+      "description": "A delicate berry with a sweet and tangy taste.",
+      "emoji": "🍓",
+      "likes": 101,
+      "dislikes": 14,
+      "comments": []
+    },
+    {
+      "id": 33,
+      "name": "Cantaloupe",
+      "category": "Melon",
+      "description": "A fragrant melon with soft orange flesh.",
+      "emoji": "🍈",
+      "likes": 47,
+      "dislikes": 23,
+      "comments": [
+        {
+          "id": 1,
+          "username": "MelonFan",
+          "text": "Best when perfectly ripe."
+        },
+        {
+          "id": 2,
+          "username": "SummerDays",
+          "text": "I prefer watermelon, personally."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Honeydew",
+      "category": "Melon",
+      "description": "A mild and refreshing melon with pale green flesh.",
+      "emoji": "🍈",
+      "likes": 35,
+      "dislikes": 28,
+      "comments": []
+    },
+    {
+      "id": 35,
+      "name": "Fig",
+      "category": "Multiple Fruit",
+      "description": "A soft fruit with a honey-like sweetness and tiny edible seeds.",
+      "emoji": "🍇",
+      "likes": 54,
+      "dislikes": 11,
+      "comments": [
+        {
+          "id": 1,
+          "username": "FoodExplorer",
+          "text": "Great with cheese!"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Persimmon",
+      "category": "Multiple Fruit",
+      "description": "A bright orange fruit that becomes sweet and soft when ripe.",
+      "emoji": "🍅",
+      "likes": 43,
+      "dislikes": 17,
+      "comments": []
+    },
+    {
+      "id": 37,
+      "name": "Longan",
+      "category": "Tropical",
+      "description": "A small tropical fruit with translucent, sweet flesh.",
+      "emoji": "🍒",
+      "likes": 78,
+      "dislikes": 6,
+      "comments": [
+        {
+          "id": 1,
+          "username": "TropicalFan",
+          "text": "Similar to lychee but still has its own charm."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Soursop",
+      "category": "Tropical",
+      "description": "A tropical fruit with creamy white flesh and a tangy flavour.",
+      "emoji": "🍈",
+      "likes": 37,
+      "dislikes": 19,
+      "comments": []
+    },
+    {
+      "id": 39,
+      "name": "Kumquat",
+      "category": "Citrus",
+      "description": "A tiny citrus fruit that can be eaten whole, including its peel.",
+      "emoji": "🍊",
+      "likes": 29,
+      "dislikes": 36,
+      "comments": [
+        {
+          "id": 1,
+          "username": "CitrusFan",
+          "text": "The peel is surprisingly sweet!"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Mangosteen",
+      "category": "Tropical",
+      "description": "A tropical fruit with soft, sweet and tangy white segments.",
+      "emoji": "🍇",
+      "likes": 162,
+      "dislikes": 4,
+      "comments": [
+        {
+          "id": 1,
+          "username": "FruitFan23",
+          "text": "The queen of fruits!"
+        },
+        {
+          "id": 2,
+          "username": "TropicalFan",
+          "text": "The flavour is amazing."
         }
       ]
     }
@@ -108,6 +651,40 @@
     "2026-12-03": 1,
     "2026-12-04": 5,
     "2026-12-05": 3,
-    "2026-12-06": 6
+    "2026-12-06": 6,
+    "2026-12-07": 7,
+    "2026-12-08": 8,
+    "2026-12-09": 9,
+    "2026-12-10": 10,
+    "2026-12-11": 11,
+    "2026-12-12": 12,
+    "2026-12-13": 13,
+    "2026-12-14": 14,
+    "2026-12-15": 15,
+    "2026-12-16": 16,
+    "2026-12-17": 17,
+    "2026-12-18": 18,
+    "2026-12-19": 19,
+    "2026-12-20": 20,
+    "2026-12-21": 21,
+    "2026-12-22": 22,
+    "2026-12-23": 23,
+    "2026-12-24": 24,
+    "2026-12-25": 25,
+    "2026-12-26": 26,
+    "2026-12-27": 27,
+    "2026-12-28": 28,
+    "2026-12-29": 29,
+    "2026-12-30": 30,
+    "2026-12-31": 31,
+    "2027-01-01": 32,
+    "2027-01-02": 33,
+    "2027-01-03": 34,
+    "2027-01-04": 35,
+    "2027-01-05": 36,
+    "2027-01-06": 37,
+    "2027-01-07": 38,
+    "2027-01-08": 39,
+    "2027-01-09": 40
   }
 }
