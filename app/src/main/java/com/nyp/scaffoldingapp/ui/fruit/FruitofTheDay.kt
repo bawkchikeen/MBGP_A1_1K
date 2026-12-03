@@ -1,7 +1,9 @@
 package com.nyp.scaffoldingapp.ui.fruit
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,13 +14,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.app.PendingIntentCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import com.nyp.scaffoldingapp.data.Fruit
 import com.nyp.scaffoldingapp.data.FruitData
+import java.time.format.DateTimeFormatter
 import kotlin.collections.get
 import kotlin.text.get
 
@@ -30,14 +33,8 @@ fun FruitOfTheDay(
 )
 {
     val state by viewModel.state.collectAsState()
-
-    // Update date when app is first opened/return to app/resume after being in bg
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        viewModel.refreshDate()
-    }
-    LaunchedEffect(Unit) { //when page is reopened
-        viewModel.refreshDate()
-    }
+    val voteError by viewModel.voteError.collectAsState()
+    val pendingVote by viewModel.pendingVote.collectAsState()
 
     Column(
         modifier = modifier
@@ -46,22 +43,17 @@ fun FruitOfTheDay(
             .padding(16.dp)
     ) {
 
-        Text(
-            "FruitForum",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        Text(
-            "Fruit of the Day",
-            style = MaterialTheme.typography.headlineSmall
-        )
-
         Spacer(Modifier.height(12.dp))
 
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
+        //Display Vote error first, if not display State error
+        val errorMessage = voteError ?: (state as? FruitUiState.Failed)?.message
+
+        errorMessage?.let { message ->
+            ErrorMessage(
+                message = message,
+                onRetry = viewModel::load
+            )
+        }
 
         when (val current = state) {
 
@@ -72,31 +64,32 @@ fun FruitOfTheDay(
                 else {
                     FOTDContent(
                         data = current.previousData,
-                        viewModel = viewModel
+                        viewModel = viewModel,
+                        pendingVote = pendingVote
                     )
                 }
             }
 
             is FruitUiState.Ready -> {
+                Log.d("FruitDebug", "FruitUiState Ready")
                 FOTDContent(
                     data = current.data,
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    pendingVote = pendingVote
                 )
             }
 
-            is FruitUiState.Failed -> {
-                Column {
-                    ErrorMessage(
-                        message = current.message,
-                        onRetry = viewModel::load
+            is FruitUiState.Failed ->
+            {
+                Log.d("FruitDebug", "FruitUiState Failed")
+                if (current.previousData != null)
+                {
+                    FOTDContent(
+                        data = current.previousData,
+                        viewModel = viewModel,
+                        pendingVote = pendingVote
                     )
 
-                    if (current.previousData != null) {
-                        FOTDContent(
-                            data = current.previousData,
-                            viewModel = viewModel
-                        )
-                    }
                 }
             }
         }
@@ -106,10 +99,27 @@ fun FruitOfTheDay(
 @Composable
 private fun FOTDContent(
     data: FruitData,
-    viewModel: FruitViewModel
+    viewModel: FruitViewModel,
+    pendingVote: String? = null,
 ) {
     // Get the selected date
     val dateKey = data.currentDate.toString()
+    val formattedDate = data.currentDate.format(
+        DateTimeFormatter.ofPattern("d MMM yyyy")
+    )
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            formattedDate,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+    }
+    HorizontalDivider(Modifier.padding(vertical = 16.dp))
     // Find which fruit belongs to this date
     val fruitId = data.dailyFruitByDate[dateKey]
         ?: if (data.fruits.isNotEmpty())
@@ -138,6 +148,7 @@ private fun FOTDContent(
         VoteSection(
             fruit = fruit,
             selectedVote = selectedVote,
+            pendingVote = pendingVote,
             onLike = {viewModel.vote(fruit.id, "like")},
             onDislike = {viewModel.vote(fruit.id, "dislike")}
         )
@@ -194,7 +205,9 @@ private fun ErrorMessage(
     ) {
         Text(
             message,
-            color = MaterialTheme.colorScheme.error
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(8.dp))
         Button(onClick = onRetry)
@@ -220,16 +233,8 @@ private fun FruitCard(
         ) {
             // Temporary fruit illustration
             Text(
-                text = when (fruit.name)
-                {
-                    "Strawberry" -> "🍓"
-                    "Mango" -> "🥭"
-                    "Watermelon" -> "🍉"
-                    "Pineapple" -> "🍍"
-                    "Apple" -> "🍎"
-                    "Dragon Fruit" -> "🐉"
-                    else -> "🍇"
-                }, style = MaterialTheme.typography.displayLarge
+                text = fruit.emoji,
+                style = MaterialTheme.typography.displayLarge
             )
 
             Spacer(Modifier.height(12.dp))
@@ -261,6 +266,7 @@ private fun FruitCard(
 private fun VoteSection(
     fruit: Fruit,
     selectedVote: String?,
+    pendingVote: String?,
     onLike: () -> Unit,
     onDislike: () -> Unit,
     modifier: Modifier = Modifier
@@ -281,6 +287,7 @@ private fun VoteSection(
             // Like button
             Button(
                 onClick = onLike,
+                enabled = pendingVote == null,
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (selectedVote == "like") Color(0xFF2E7D32)
@@ -295,7 +302,9 @@ private fun VoteSection(
 
             // Dislike button
             OutlinedButton(
-                onClick = onDislike, modifier = Modifier.weight(1f)
+                onClick = onDislike,
+                enabled = pendingVote == null,
+                modifier = Modifier.weight(1f),
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("👎 Dislike")
@@ -304,7 +313,14 @@ private fun VoteSection(
             }
         }
 
-        if (selectedVote != null)
+        if (pendingVote != null) {
+            Text(
+                "Loading...",
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
+        else if (selectedVote != null)
         {
             Text(
                 "You voted: $selectedVote",

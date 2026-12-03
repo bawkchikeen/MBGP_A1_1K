@@ -13,7 +13,7 @@ data class FruitApiResponse(
 object FruitApi
 {
 
-    private const val ENDPOINT = "https://m11gzw.mockapi.dog"
+    private const val ENDPOINT = "https://smywdm.mockapi.dog"
     private const val TIMEOUT_MS = 10_000
 
     suspend fun fetchFruits(): FruitApiResponse = withContext(Dispatchers.IO) {
@@ -70,6 +70,7 @@ object FruitApi
                     description = fruitJson.getString("description"),
                     likes = fruitJson.getInt("likes"),
                     dislikes = fruitJson.getInt("dislikes"),
+                    emoji = fruitJson.getString("emoji"),
                     comments = comments
                 )
             )
@@ -89,4 +90,44 @@ object FruitApi
             fruits = fruits, dailyFruitByDate = dailyFruitByDate
         )
     }
+
+    suspend fun submitVote(
+        userId: String,
+        fruitId: Int,
+        date: String,
+        vote: String
+    ) = withContext(Dispatchers.IO) {
+
+        val connection = (URL("$ENDPOINT/votes").openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+            setRequestProperty("Content-Type", "application/json")
+            doOutput = true
+        }
+        try {
+            val jsonBody = JSONObject().apply {
+                put("userId", userId)
+                put("fruitId", fruitId)
+                put("date", date)
+                put("vote", vote)
+            }
+
+            connection.outputStream.use { output ->
+                output.write(jsonBody.toString().toByteArray(Charsets.UTF_8))
+            }
+
+            val responseCode = connection.responseCode
+
+            if (responseCode !in 200..299) {
+                throw Exception("Vote submission failed: HTTP $responseCode")
+            }
+
+        }
+        finally
+        {
+            connection.disconnect()
+        }
+    }
+
 }
