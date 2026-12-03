@@ -101,47 +101,6 @@ private fun RankingList(
     }
 }
 
-
-//@Composable
-//private fun RankingRow(rank: Int, fruit: Fruit) {
-//    Card(
-//        modifier = Modifier.fillMaxWidth(),
-//        shape = RoundedCornerShape(12.dp)
-//    ) {
-//        Row(
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .padding(12.dp),
-//            verticalAlignment = Alignment.CenterVertically
-//        ) {
-//            Text(
-//                "#$rank",
-//                style = MaterialTheme.typography.titleLarge,
-//                fontWeight = FontWeight.Bold,
-//                color = MaterialTheme.colorScheme.primary,
-//                modifier = Modifier.width(48.dp)
-//            )
-//
-//            Text(fruitEmoji(fruit.name), style = MaterialTheme.typography.headlineMedium)
-//            Spacer(Modifier.width(12.dp))
-//
-//            Column(modifier = Modifier.weight(1f)) {
-//                Text(fruit.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-//                Text(
-//                    fruit.category,
-//                    style = MaterialTheme.typography.labelMedium,
-//                    color = MaterialTheme.colorScheme.onSurfaceVariant
-//                )
-//            }
-//
-//            Column(horizontalAlignment = Alignment.End) {
-//                Text("👍 ${fruit.likes}", color = Color(0xFF2E7D32))
-//                Text("👎 ${fruit.dislikes}", color = MaterialTheme.colorScheme.error)
-//            }
-//        }
-//    }
-//}
-
 @Composable
 private fun RankingRow(
     rank: Int,
