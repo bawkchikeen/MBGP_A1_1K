@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.nyp.scaffoldingapp.ui.fruit.FruitOfTheDay
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
@@ -32,7 +33,7 @@ enum class Tab(
     @DrawableRes val icon: Int? = null,
     val vector: ImageVector? = null
 ) {
-    PAGE1("1", R.drawable.ic_home),
+    PAGE1("FruitOTD", R.drawable.ic_home),
     PAGE2("2", R.drawable.ic_email),
     PAGE3("3", R.drawable.ic_list),
     PAGE4("4", R.drawable.ic_star),
@@ -134,7 +135,7 @@ fun AppScaffold() {
         ) { padding ->
             Box(Modifier.padding(padding).fillMaxSize()) {
                 when (selectedTab) {
-                    Tab.PAGE1 -> Page1()
+                    Tab.PAGE1 -> FruitOfTheDay()
                     Tab.PAGE2 -> Page2()
                     Tab.PAGE3 -> UserScreen()
                     Tab.PAGE4 -> Page4()

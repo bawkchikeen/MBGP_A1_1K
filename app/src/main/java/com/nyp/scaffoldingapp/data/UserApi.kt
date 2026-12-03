@@ -11,8 +11,6 @@ import java.net.URL
  * The ViewModel calls fetchUser(); it never sees a URL or a connection.
  */
 object UserApi {
-
-    // Replace with your own endpoint later, e.g. one you made on mockapi.dog
     private const val ENDPOINT = "https://m11gzw.mockapi.dog"
     private const val TIMEOUT_MS = 10_000
 
