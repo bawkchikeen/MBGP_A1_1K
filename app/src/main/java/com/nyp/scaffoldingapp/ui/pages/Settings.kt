@@ -123,26 +123,6 @@ fun Page5(modifier: Modifier = Modifier) {
     }
 }
 
-/** One setting: a label that flexes, and a switch. Reports changes, owns no state. */
-//@Composable
-//private fun SettingSwitchRow(
-//    label: String,
-//    checked: Boolean,
-//    onCheckedChange: (Boolean) -> Unit,
-//    modifier: Modifier = Modifier
-//) {
-//    Row(
-//        modifier
-//            .fillMaxWidth()
-//            .clickable { onCheckedChange(!checked) }
-//            .padding(vertical = 3.dp),
-//        verticalAlignment = Alignment.CenterVertically
-//    ) {
-//        Text(label, Modifier.weight(1f))
-//        Switch(checked = checked, onCheckedChange = onCheckedChange)
-//    }
-//}
-
 @Composable
 private fun SettingSwitchRow(
     label: String,
