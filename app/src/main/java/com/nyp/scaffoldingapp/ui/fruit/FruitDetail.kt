@@ -19,6 +19,14 @@ fun FruitDetail(
 ) {
     val state by viewModel.state.collectAsState()
     val pendingVote by viewModel.pendingVote.collectAsState()
+    val pendingComment by viewModel.pendingComment.collectAsState()
+    val commentError by viewModel.commentError.collectAsState()
+    val voteError by viewModel.voteError.collectAsState()
+
+    val errorMessage = voteError
+        ?: commentError
+        ?: (state as? FruitUiState.Failed)?.message
+
     // Phone back button/gesture returns to the rankings
     BackHandler(onBack = onBack)
 
@@ -35,11 +43,23 @@ fun FruitDetail(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
+
+        errorMessage?.let { message ->
+            ErrorMessage(
+                message = message,
+                onRetry = viewModel::load
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         TextButton(onClick = onBack) { Text("Back to rankings") }
         Spacer(Modifier.height(8.dp))
 
         if (fruit == null) {
-            Text("Fruit not found.")
+            when (state) {
+                is FruitUiState.Loading -> FruitSkeleton()
+                is FruitUiState.Failed -> Text("Unable to load fruit.")
+                is FruitUiState.Ready -> Text("Fruit not found.")
+            }
         } else {
             FruitCard(fruit)
             Spacer(Modifier.height(24.dp))
@@ -54,6 +74,8 @@ fun FruitDetail(
             Spacer(Modifier.height(24.dp))
             CommentSection(
                 fruit = fruit,
+                pendingComment = pendingComment,
+                commentError = commentError,
                 onAddComment = { comment -> viewModel.addComment(fruit.id, comment) }
             )
         }

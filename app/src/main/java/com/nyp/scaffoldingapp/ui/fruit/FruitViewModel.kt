@@ -15,6 +15,11 @@ import kotlinx.coroutines.launch
 import java.net.SocketTimeoutException
 import java.time.LocalDate
 
+data class PendingComment(
+    val fruitId: Int,
+    val text: String
+)
+
 class FruitViewModel : ViewModel()
 {
     // Private and mutable inside; public and read-only outside.
@@ -26,6 +31,12 @@ class FruitViewModel : ViewModel()
 
     private val _pendingVote = MutableStateFlow<String?>(null)
     val pendingVote: StateFlow<String?> = _pendingVote
+
+    private val _pendingComment = MutableStateFlow<PendingComment?>(null)
+    val pendingComment: StateFlow<PendingComment?> = _pendingComment
+
+    private val _commentError = MutableStateFlow<String?>(null)
+    val commentError: StateFlow<String?> = _commentError
 
     init { load() }
     private var loadJob: Job? = null
@@ -191,31 +202,72 @@ class FruitViewModel : ViewModel()
     }
 
     // Add a comment to a fruit
-    fun addComment(fruitId: Int, text: String)
+    fun addComment(fruitId: Int, comment: String)
     {
-        updateData { data ->
-            // map: perform operations on data and produce new list
-            val updatedFruits = data.fruits.map { fruit ->
-                if (fruit.id == fruitId)
-                {
-                    val newComment =
-                        FruitComment(id = (fruit.comments.maxOfOrNull { it.id } ?: 0) + 1,
-                            username = "You",
-                            text = text)
-                    //add newComment to selected fruit
-                    fruit.copy(
-                        comments = fruit.comments + newComment
-                    )
-                }
-                else
-                {
-                    fruit
+        //remove whitespace
+        val trimmedComment = comment.trim()
+        //if comment blank return
+        if (trimmedComment.isBlank()) return
+        //if another comment still pending return
+        if (_pendingComment.value != null) return
+
+        viewModelScope.launch {
+            _pendingComment.value = PendingComment(fruitId = fruitId, text = trimmedComment)
+            _commentError.value = null
+
+            try
+            {
+                // Send the comment to the API first
+                FruitApi.submitComment(
+                    userId = "user_001",
+                    fruitId = fruitId,
+                    username = "You",
+                    text = trimmedComment
+                )
+
+                updateData { data ->
+                    // map: perform operations on data and produce new list
+                    val updatedFruits = data.fruits.map { fruit ->
+                        if (fruit.id == fruitId)
+                        {
+                            //find next available id for comment (probably let the database do it irl)
+                            val nextId = (fruit.comments.maxOfOrNull { it.id } ?: 0) + 1
+                            //add newComment to selected fruit
+                            fruit.copy(
+                                comments = fruit.comments + FruitComment(
+                                    id = nextId,
+                                    username = "You",
+                                    text = trimmedComment
+                                )
+                            )
+                        }
+                        else
+                        {
+                            fruit
+                        }
+                    }
+                    //apply updatedFruits to FruitsData
+                    data.copy(fruits = updatedFruits)
                 }
             }
-            //apply updatedFruits to FruitsData
-            data.copy(
-                fruits = updatedFruits
-            )
+            catch (e: SocketTimeoutException)
+            {
+                Log.e("FruitComment", "Took too long to submit comment", e)
+                _commentError.value = "Server took too long to respond. Try again."
+            }
+            catch (e: CancellationException)
+            {
+                throw e
+            }
+            catch (e: Exception)
+            {
+                Log.e("FruitComment", "Failed to submit comment", e)
+                _commentError.value = "Unable to submit your comment. Check your connection."
+            }
+            finally
+            {
+                _pendingComment.value = null
+            }
         }
     }
 

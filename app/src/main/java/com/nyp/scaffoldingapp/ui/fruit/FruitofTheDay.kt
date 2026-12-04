@@ -17,13 +17,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.app.PendingIntentCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.Fruit
 import com.nyp.scaffoldingapp.data.FruitData
 import java.time.format.DateTimeFormatter
 import kotlin.collections.get
-import kotlin.text.get
 
 @Preview(showBackground = true)
 @Composable
@@ -32,9 +30,13 @@ fun FruitOfTheDay(
     viewModel: FruitViewModel = viewModel()
 )
 {
+    //collect states
     val state by viewModel.state.collectAsState()
     val voteError by viewModel.voteError.collectAsState()
     val pendingVote by viewModel.pendingVote.collectAsState()
+    val pendingComment by viewModel.pendingComment.collectAsState()
+    val commentError by viewModel.commentError.collectAsState()
+
 
     Column(
         modifier = modifier
@@ -43,10 +45,11 @@ fun FruitOfTheDay(
             .padding(16.dp)
     ) {
 
-        Spacer(Modifier.height(12.dp))
 
-        //Display Vote error first, if not display State error
-        val errorMessage = voteError ?: (state as? FruitUiState.Failed)?.message
+        //Display Vote error first, then comment error, then State error
+        val errorMessage = voteError
+            ?: commentError
+            ?: (state as? FruitUiState.Failed)?.message
 
         errorMessage?.let { message ->
             ErrorMessage(
@@ -59,13 +62,15 @@ fun FruitOfTheDay(
 
             is FruitUiState.Loading -> {
                 if (current.previousData == null) {
-                    Skeleton()
+                    FruitSkeleton()
                 }
                 else {
                     FOTDContent(
                         data = current.previousData,
                         viewModel = viewModel,
-                        pendingVote = pendingVote
+                        pendingVote = pendingVote,
+                        pendingComment = pendingComment,
+                        commentError = commentError
                     )
                 }
             }
@@ -75,7 +80,9 @@ fun FruitOfTheDay(
                 FOTDContent(
                     data = current.data,
                     viewModel = viewModel,
-                    pendingVote = pendingVote
+                    pendingVote = pendingVote,
+                    pendingComment = pendingComment,
+                    commentError = commentError
                 )
             }
 
@@ -87,7 +94,9 @@ fun FruitOfTheDay(
                     FOTDContent(
                         data = current.previousData,
                         viewModel = viewModel,
-                        pendingVote = pendingVote
+                        pendingVote = pendingVote,
+                        pendingComment = pendingComment,
+                        commentError = commentError
                     )
 
                 }
@@ -101,6 +110,8 @@ private fun FOTDContent(
     data: FruitData,
     viewModel: FruitViewModel,
     pendingVote: String? = null,
+    pendingComment: PendingComment? = null,
+    commentError: String? = null,
 ) {
     // Get the selected date
     val dateKey = data.currentDate.toString()
@@ -155,9 +166,10 @@ private fun FOTDContent(
         Spacer(Modifier.height(24.dp))
         CommentSection(
             fruit = fruit,
-            onAddComment = { comment -> viewModel.addComment(
-                fruit.id,
-                comment)
+            pendingComment = pendingComment,
+            commentError = commentError,
+            onAddComment = { comment ->
+                viewModel.addComment(fruit.id, comment)
             }
         )
     }
@@ -167,35 +179,158 @@ private fun FOTDContent(
     }
 }
 
+
 @Composable
-private fun Skeleton() {
-    Column(modifier =  Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.CenterHorizontally)
-    {
-        Row(Modifier.fillMaxWidth()) {
-            Column(modifier =  Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant),
-                verticalArrangement = Arrangement.Top,
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Loading",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.headlineSmall
+internal fun FruitSkeleton(
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        CircularProgressIndicator()
+
+        Spacer(Modifier.height(16.dp))
+        HorizontalDivider()
+        Spacer(Modifier.height(16.dp))
+
+        // Fruit card placeholder
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Emoji
+                SkeletonPlaceholder(
+                    modifier = Modifier.size(80.dp)
                 )
-                Text("",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodySmall
+
+                Spacer(Modifier.height(16.dp))
+
+                // Fruit name
+                SkeletonPlaceholder(
+                    modifier = Modifier
+                        .width(160.dp)
+                        .height(28.dp)
                 )
-                Text("",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodySmall
+
+                Spacer(Modifier.height(8.dp))
+
+                // Category
+                SkeletonPlaceholder(
+                    modifier = Modifier
+                        .width(90.dp)
+                        .height(18.dp)
+                )
+
+                Spacer(Modifier.height(16.dp))
+
+                // Description
+                SkeletonPlaceholder(
+                    modifier = Modifier
+                        .fillMaxWidth(0.8f)
+                        .height(16.dp)
                 )
             }
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        // Voting section
+        SkeletonPlaceholder(
+            modifier = Modifier
+                .fillMaxWidth(0.5f)
+                .height(24.dp)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            SkeletonPlaceholder(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(52.dp)
+            )
+
+            SkeletonPlaceholder(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(52.dp)
+            )
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        // Comment input placeholder
+        SkeletonPlaceholder(
+            modifier = Modifier
+                .fillMaxWidth(0.6f)
+                .height(24.dp)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        SkeletonPlaceholder(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(110.dp)
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        SkeletonPlaceholder(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+        )
+
+        Spacer(Modifier.height(24.dp))
+
+        // Existing comments placeholder
+        SkeletonPlaceholder(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .height(24.dp)
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        repeat(3) {
+            SkeletonPlaceholder(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(75.dp)
+            )
+
+            Spacer(Modifier.height(8.dp))
         }
     }
 }
 
 @Composable
-private fun ErrorMessage(
+private fun SkeletonPlaceholder(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .background(
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                shape = RoundedCornerShape(8.dp)
+            )
+    )
+}
+
+
+@Composable
+internal fun ErrorMessage(
     message: String,
     onRetry: () -> Unit
 ) {
@@ -222,7 +357,7 @@ internal fun FruitCard(
     fruit: Fruit, modifier: Modifier = Modifier
 )
 {
-    Card( //CHECK what is a card
+    Card(
         modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
     ) {
         Column(
@@ -333,24 +468,41 @@ internal fun VoteSection(
 
 
 // COMMENT SECTION
+
 @Composable
 internal fun CommentSection(
     fruit: Fruit,
     onAddComment: (String) -> Unit,
-    modifier: Modifier = Modifier
-)
-{
+    modifier: Modifier = Modifier,
+    pendingComment: PendingComment? = null,
+    commentError: String? = null,
+) {
+    var commentText by rememberSaveable(fruit.id) {mutableStateOf("") }
+    var wasSubmitting by remember(fruit.id) {mutableStateOf(false) }
 
-    var commentText by rememberSaveable(fruit.id) {
-        mutableStateOf("")
+    val isSubmitting = pendingComment?.fruitId == fruit.id
+
+    // Clear the input only after a successful submission
+    LaunchedEffect(pendingComment, commentError) {
+        if (isSubmitting)
+        {
+            wasSubmitting = true
+        }
+        else if (wasSubmitting)
+        {
+            if (commentError == null) {
+                commentText = ""
+            }
+            wasSubmitting = false
+        }
     }
 
     Column(
         modifier = modifier.fillMaxWidth()
     ) {
-
         Text(
-            "Leave a comment", style = MaterialTheme.typography.titleLarge
+            "Leave a comment",
+            style = MaterialTheme.typography.titleLarge
         )
 
         Spacer(Modifier.height(12.dp))
@@ -362,18 +514,30 @@ internal fun CommentSection(
             placeholder = {
                 Text("What do you think about this fruit?")
             },
-            minLines = 3
+            minLines = 3,
+            enabled = !isSubmitting && pendingComment == null
         )
 
         Spacer(Modifier.height(8.dp))
 
         Button(
-            onClick = {
-                onAddComment(commentText.trim())
-                commentText = ""
-            }, modifier = Modifier.fillMaxWidth(), enabled = commentText.isNotBlank()
+            onClick = {onAddComment(commentText.trim())},
+            modifier = Modifier.fillMaxWidth(),
+            enabled = commentText.isNotBlank() && pendingComment == null
         ) {
-            Text("Post Comment")
+            Text(
+                if (isSubmitting) "Posting..." else "Post Comment"
+            )
+        }
+
+        if (commentError != null) {
+            Spacer(Modifier.height(8.dp))
+
+            Text(
+                commentError,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
         }
 
         Spacer(Modifier.height(24.dp))
@@ -385,32 +549,66 @@ internal fun CommentSection(
 
         Spacer(Modifier.height(12.dp))
 
-        if (fruit.comments.isEmpty())
-        {
+        // Temporary grey comment while the POST is running
+        if (isSubmitting) {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(12.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "You",
+                            fontWeight = FontWeight.Bold
+                        )
 
+                        Spacer(Modifier.width(8.dp))
+
+                        Text(
+                            "Posting...",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+
+                    Spacer(Modifier.height(4.dp))
+
+                    Text(
+                        pendingComment.text,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        if (fruit.comments.isEmpty() && !isSubmitting) {
             Text(
                 "No comments yet. Be the first to comment!",
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-
-        }
-        else
-        {
-
-            fruit.comments.forEach { comment ->
+        } else {
+            // Reverse the order so the newest comment appears first
+            fruit.comments.asReversed().forEach { comment ->
 
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 8.dp)
                 ) {
-
                     Column(
                         modifier = Modifier.padding(12.dp)
                     ) {
-
                         Text(
-                            comment.username, fontWeight = FontWeight.Bold
+                            comment.username,
+                            fontWeight = FontWeight.Bold
                         )
 
                         Spacer(Modifier.height(4.dp))
