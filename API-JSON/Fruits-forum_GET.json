@@ -1,0 +1,283 @@
+
+{
+  "posts": [
+    {
+      "id": 1,
+      "username": "BerryLover",
+      "title": "What's everyone's favourite strawberry variety?",
+      "description": "I've been trying different strawberry varieties lately. Which ones do you recommend?",
+      "tag": "Strawberries",
+      "likes": 24,
+      "createdAt": "2026-12-04T10:00:00",
+      "comments": [
+        {
+          "id": 1,
+          "username": "FruitFan",
+          "text": "I really like Japanese Amaou strawberries!",
+          "likes": 8,
+          "parentCommentId": null
+        },
+        {
+          "id": 2,
+          "username": "AppleFan",
+          "text": "Have you tried Tochiotome?",
+          "likes": 3,
+          "parentCommentId": null
+        },
+        {
+          "id": 3,
+          "username": "BerryLover",
+          "text": "Yes! They're delicious too.",
+          "likes": 2,
+          "parentCommentId": 2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "username": "AppleFan",
+      "title": "Are green apples better for baking?",
+      "description": "I'm looking for recommendations for apple pies and other desserts. Do green apples work better than red ones?",
+      "tag": "Apples",
+      "likes": 16,
+      "createdAt": "2026-12-03T15:30:00",
+      "comments": [
+        {
+          "id": 4,
+          "username": "FruitFan",
+          "text": "Granny Smith apples are great for pies!",
+          "likes": 5,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "username": "FruitFan",
+      "title": "What are some unusual fruits worth trying?",
+      "description": "I'm tired of eating the same fruits every week. Any recommendations for something unusual?",
+      "tag": "Recommendations",
+      "likes": 9,
+      "createdAt": "2026-12-02T12:00:00",
+      "comments": []
+    },
+    {
+      "id": 4,
+      "username": "GardenGuru",
+      "title": "Tips for growing strawberries at home",
+      "description": "I'm planning to grow strawberries in pots. What conditions do they need to grow properly?",
+      "tag": "Growing",
+      "likes": 31,
+      "createdAt": "2026-12-01T09:00:00",
+      "comments": [
+        {
+          "id": 5,
+          "username": "BerryLover",
+          "text": "Make sure they get plenty of sunlight!",
+          "likes": 7,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "username": "FruitEnthusiast",
+      "title": "Share your favourite fruit recipes!",
+      "description": "I'm looking for new ways to use fruits in desserts, drinks and everyday meals.",
+      "tag": "Recipes",
+      "likes": 12,
+      "createdAt": "2026-11-30T18:45:00",
+      "comments": []
+    },
+    {
+      "id": 6,
+      "username": "StrawberryFan",
+      "title": "Why are Japanese strawberries so expensive?",
+      "description": "I've noticed that premium Japanese strawberries can be surprisingly expensive. Are they really worth the price?",
+      "tag": "Strawberries",
+      "likes": 42,
+      "createdAt": "2026-12-04T15:30:00",
+      "comments": [
+        {
+          "id": 6,
+          "username": "BerryLover",
+          "text": "The quality and sweetness are definitely worth trying!",
+          "likes": 6,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "username": "BerryCollector",
+      "title": "Best strawberries for making jam?",
+      "description": "I'm planning to make homemade strawberry jam. Which varieties give the best flavour?",
+      "tag": "Strawberries",
+      "likes": 11,
+      "createdAt": "2026-12-03T11:20:00",
+      "comments": []
+    },
+    {
+      "id": 8,
+      "username": "SweetTooth",
+      "title": "Can strawberries grow in tropical climates?",
+      "description": "I live somewhere warm and humid. Has anyone successfully grown strawberries in these conditions?",
+      "tag": "Strawberries",
+      "likes": 35,
+      "createdAt": "2026-12-01T14:00:00",
+      "comments": []
+    },
+    {
+      "id": 9,
+      "username": "ApplePie",
+      "title": "Honeycrisp vs Fuji: which tastes better?",
+      "description": "I've been comparing different apple varieties. Which one would you choose for everyday snacking?",
+      "tag": "Apples",
+      "likes": 28,
+      "createdAt": "2026-12-04T13:45:00",
+      "comments": [
+        {
+          "id": 7,
+          "username": "AppleFan",
+          "text": "Fuji is my favourite because it's so crisp!",
+          "likes": 4,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "username": "FruitExplorer",
+      "title": "Are pink apples actually real?",
+      "description": "I recently heard about pink-fleshed apples. Has anyone tried one, and what do they taste like?",
+      "tag": "Apples",
+      "likes": 7,
+      "createdAt": "2026-12-02T16:10:00",
+      "comments": []
+    },
+    {
+      "id": 11,
+      "username": "SnackTime",
+      "title": "Which apples stay crunchy the longest?",
+      "description": "I like preparing fruit snacks in advance. Which apple varieties don't become soft too quickly?",
+      "tag": "Apples",
+      "likes": 19,
+      "createdAt": "2026-11-29T10:30:00",
+      "comments": []
+    },
+    {
+      "id": 12,
+      "username": "CuriousEater",
+      "title": "What's the strangest fruit you've ever eaten?",
+      "description": "I've tried durian and dragon fruit, but I want to discover something even more unusual.",
+      "tag": "Recommendations",
+      "likes": 38,
+      "createdAt": "2026-12-04T14:20:00",
+      "comments": [
+        {
+          "id": 8,
+          "username": "FruitFan",
+          "text": "Try mangosteen! It's delicious.",
+          "likes": 9,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "username": "TropicalTaste",
+      "title": "Must-try fruits from Southeast Asia",
+      "description": "I'm making a list of fruits to try when travelling around Southeast Asia. What should I add?",
+      "tag": "Recommendations",
+      "likes": 15,
+      "createdAt": "2026-12-02T09:15:00",
+      "comments": []
+    },
+    {
+      "id": 14,
+      "username": "FoodAdventurer",
+      "title": "Is jackfruit a good meat substitute?",
+      "description": "I've seen jackfruit used in vegetarian dishes. Does it actually have a convincing texture?",
+      "tag": "Recommendations",
+      "likes": 26,
+      "createdAt": "2026-11-28T17:00:00",
+      "comments": []
+    },
+    {
+      "id": 15,
+      "username": "PlantParent",
+      "title": "How often should I water my fruit plants?",
+      "description": "I'm growing several fruit plants at home and I'm unsure how frequently they need watering.",
+      "tag": "Growing",
+      "likes": 13,
+      "createdAt": "2026-12-04T12:00:00",
+      "comments": []
+    },
+    {
+      "id": 16,
+      "username": "GardenGuru",
+      "title": "Can I grow a lemon tree in a small apartment?",
+      "description": "I don't have a garden, but I'd love to grow my own lemons. Would a pot on my balcony be enough?",
+      "tag": "Growing",
+      "likes": 44,
+      "createdAt": "2026-12-03T08:30:00",
+      "comments": [
+        {
+          "id": 9,
+          "username": "PlantParent",
+          "text": "Look for dwarf lemon tree varieties!",
+          "likes": 5,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "username": "GreenThumb",
+      "title": "What is the easiest fruit tree for beginners?",
+      "description": "I'd like to start growing fruit at home but have absolutely no gardening experience.",
+      "tag": "Growing",
+      "likes": 22,
+      "createdAt": "2026-11-30T13:20:00",
+      "comments": []
+    },
+    {
+      "id": 18,
+      "username": "DessertLover",
+      "title": "Easy fruit desserts that don't require baking",
+      "description": "I'm looking for simple fruit-based desserts that I can prepare without using an oven.",
+      "tag": "Recipes",
+      "likes": 33,
+      "createdAt": "2026-12-04T11:00:00",
+      "comments": []
+    },
+    {
+      "id": 19,
+      "username": "SmoothieMaker",
+      "title": "What's your favourite homemade smoothie combination?",
+      "description": "I usually make banana smoothies but want to experiment with other fruit combinations.",
+      "tag": "Recipes",
+      "likes": 18,
+      "createdAt": "2026-12-02T14:30:00",
+      "comments": [
+        {
+          "id": 10,
+          "username": "FruitEnthusiast",
+          "text": "Mango and pineapple are a great combination!",
+          "likes": 3,
+          "parentCommentId": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "username": "KitchenBeginner",
+      "title": "Can you make healthy snacks using frozen fruits?",
+      "description": "I have a lot of frozen berries and mangoes. What are some creative ways to use them?",
+      "tag": "Recipes",
+      "likes": 5,
+      "createdAt": "2026-11-27T16:45:00",
+      "comments": []
+    }
+  ]
+}
