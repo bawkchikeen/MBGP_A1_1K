@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -51,7 +52,16 @@ fun FruitDetail(
             )
         }
         Spacer(Modifier.height(8.dp))
-        TextButton(onClick = onBack) { Text("Back to rankings") }
+        if (state is FruitUiState.Loading){
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+                Spacer(Modifier.height(8.dp))
+            }
+        }
+        else
+        {
+            TextButton(onClick = onBack) { Text("Back to rankings") }
+        }
         Spacer(Modifier.height(8.dp))
 
         if (fruit == null) {

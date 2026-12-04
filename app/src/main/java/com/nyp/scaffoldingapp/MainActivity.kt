@@ -1,10 +1,12 @@
 package com.nyp.scaffoldingapp
+import android.app.Activity
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import kotlinx.coroutines.launch
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.annotation.DrawableRes
@@ -24,10 +26,10 @@ import com.nyp.scaffoldingapp.ui.fruit.FruitRankings
 import com.nyp.scaffoldingapp.ui.login.LoginScreen
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
-import com.nyp.scaffoldingapp.ui.user.UserScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.ui.fruit.FruitViewModel
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import com.nyp.scaffoldingapp.ui.forum.ForumScreen
 import com.nyp.scaffoldingapp.ui.forum.ForumViewModel
@@ -68,6 +70,17 @@ fun AppScaffold() {
     var selectedFruitId by rememberSaveable { mutableStateOf<Int?>(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
+
+    val context = LocalContext.current
+    BackHandler {
+        when (selectedTab) {
+            Tab.PAGE1 -> {(context as? Activity)?.finish()}
+            Tab.PAGE2 -> selectedTab = Tab.PAGE1
+            Tab.PAGE3 -> selectedTab = Tab.PAGE1
+            Tab.PAGE4 -> selectedTab = Tab.PAGE1
+            Tab.PAGE5 -> selectedTab = Tab.PAGE1
+        }
+    }
 
     ModalNavigationDrawer(
         drawerState = drawerState,

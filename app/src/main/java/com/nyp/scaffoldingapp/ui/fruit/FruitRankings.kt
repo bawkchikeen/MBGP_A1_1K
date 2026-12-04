@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.Fruit
 import com.nyp.scaffoldingapp.data.FruitData
-import practice.wk03.MockScreen
 
 @Composable
 fun FruitRankings(
@@ -31,15 +30,16 @@ fun FruitRankings(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        HorizontalDivider(Modifier.padding(vertical = 16.dp))
-
         when (val current = state) {
             is FruitUiState.Loading -> {
                 if (current.previousData == null) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
+                        Spacer(Modifier.height(8.dp))
                     }
                 } else {
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+
                     RankingList(current.previousData, onFruitClick)
                 }
             }
