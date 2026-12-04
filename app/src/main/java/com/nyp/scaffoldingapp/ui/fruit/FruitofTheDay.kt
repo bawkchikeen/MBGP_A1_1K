@@ -70,7 +70,8 @@ fun FruitOfTheDay(
                         viewModel = viewModel,
                         pendingVote = pendingVote,
                         pendingComment = pendingComment,
-                        commentError = commentError
+                        commentError = commentError,
+                        state = state,
                     )
                 }
             }
@@ -112,6 +113,7 @@ private fun FOTDContent(
     pendingVote: String? = null,
     pendingComment: PendingComment? = null,
     commentError: String? = null,
+    state: FruitUiState? = null,
 ) {
     // Get the selected date
     val dateKey = data.currentDate.toString()
@@ -124,13 +126,22 @@ private fun FOTDContent(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            formattedDate,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold
-        )
+        if (state is FruitUiState.Loading){
+            CircularProgressIndicator()
+        }
+        else
+        {
+            Text(
+                formattedDate,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+        }
     }
+
+
     HorizontalDivider(Modifier.padding(vertical = 16.dp))
+
     // Find which fruit belongs to this date
     val fruitId = data.dailyFruitByDate[dateKey]
         ?: if (data.fruits.isNotEmpty())

@@ -29,6 +29,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.ui.fruit.FruitViewModel
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.text.font.FontWeight
+import com.nyp.scaffoldingapp.ui.forum.ForumScreen
+import com.nyp.scaffoldingapp.ui.forum.ForumViewModel
 
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
@@ -39,9 +41,9 @@ enum class Tab(
     @DrawableRes val icon: Int? = null,
     val vector: ImageVector? = null
 ) {
-    PAGE1("Fruit Of The Day", R.drawable.ic_home),
-    PAGE2("2", R.drawable.ic_email),
-    PAGE3("3", R.drawable.ic_list),
+    PAGE1("Fruit Of The Day", R.drawable.ic_star),
+    PAGE2("Fruit Rankings", R.drawable.ic_list),
+    PAGE3("Fruit Forums", R.drawable.ic_home),
     PAGE4("4", R.drawable.ic_star),
     PAGE5("Settings", vector = Icons.Default.Settings),
     PAGE6("FruitLetter", R.drawable.ic_email)
@@ -63,6 +65,7 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
     val fruitViewModel: FruitViewModel = viewModel()
+    val forumViewModel: ForumViewModel = viewModel()
     var selectedFruitId by rememberSaveable { mutableStateOf<Int?>(null) }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -102,8 +105,18 @@ fun AppScaffold() {
                             Icon(Icons.Default.Menu, contentDescription = "Open menu")
                         }
                     },
+                    //Refresh Button
                     actions = {
-                        IconButton(onClick = {fruitViewModel.load()}) {
+                        IconButton(
+                            onClick = {
+                                when (selectedTab)
+                                {
+                                    Tab.PAGE1, Tab.PAGE2 -> fruitViewModel.load()
+                                    Tab.PAGE3 -> forumViewModel.load()
+                                    else -> { }
+                                }
+                            }
+                        ) {
                             Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                         }
                     }
@@ -121,7 +134,7 @@ fun AppScaffold() {
                             FruitDetail(fruitId = id, onBack = { selectedFruitId = null }, viewModel = fruitViewModel)
                         }
                     }
-                    Tab.PAGE3 -> UserScreen()
+                    Tab.PAGE3 -> ForumScreen(viewModel = forumViewModel)
                     Tab.PAGE4 -> Page4()
                     Tab.PAGE5 -> Page5()
                     Tab.PAGE6 -> LoginScreen()
