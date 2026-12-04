@@ -15,8 +15,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
+import com.nyp.scaffoldingapp.data.FruitApi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.net.SocketTimeoutException
 
 // ---------- Validation (plain functions, easy to test) ----------
 
@@ -34,8 +36,21 @@ internal fun validateEmail(email: String): String? {
 /** Returns an error message, or null if the password is valid. */
 internal fun validatePassword(password: String): String? = when {
     password.isEmpty() -> "Password is required"
-    password.length < 6 -> "Password must be at least 6 characters"
+    password.length < 8 -> "Password must be at least 8 characters"
     else -> null
+}
+
+/** Returns an error message, or null if the username is valid. */
+internal fun validateUsername(username: String): String? {
+    val trimmed = username.trim()
+    return when {
+        trimmed.isEmpty() -> "Username is required"
+        trimmed.length < 5 -> "Username must be at least 5 characters"
+        trimmed.length > 20 -> "Username must be 20 characters or fewer"
+        !trimmed.all { it.isLetterOrDigit() || it == '_' } ->
+            "Use only letters, numbers and underscores"
+        else -> null
+    }
 }
 
 // ---------- Screen ----------
@@ -47,30 +62,48 @@ fun LoginScreen(
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var showPassword by rememberSaveable { mutableStateOf(false) }
+    var username by rememberSaveable { mutableStateOf("") }
 
     // Only show an error once the user has left the field or tried to submit.
     var emailTouched by rememberSaveable { mutableStateOf(false) }
     var passwordTouched by rememberSaveable { mutableStateOf(false) }
+    var usernameTouched by rememberSaveable { mutableStateOf(false) }
 
     var isLoading by remember { mutableStateOf(false) }
-    var loginSuccess by remember { mutableStateOf(false) }
+    var signUpSuccess by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
     val emailError = validateEmail(email)
     val passwordError = validatePassword(password)
+    val usernameError = validateUsername(username)
+
+    fun clearResult() {
+        signUpSuccess = false
+        errorMessage = null
+    }
 
     fun submit() {
+        usernameTouched = true
         emailTouched = true
         passwordTouched = true
-        loginSuccess = false
-        if (emailError != null || passwordError != null || isLoading) return
+        clearResult()
+        if (usernameError != null || emailError != null || passwordError != null || isLoading) return
 
-        // Fake login: wait a moment, then accept any valid email/password.
         scope.launch {
             isLoading = true
-            delay(1000)
-            isLoading = false
-            loginSuccess = true
+            try {
+                FruitApi.submitSignUp(username.trim(), email.trim(), password)
+                signUpSuccess = true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: SocketTimeoutException) {
+                errorMessage = "The server took too long to answer. Try again."
+            } catch (e: Exception) {
+                errorMessage = "Sign up failed. Check your connection."
+            } finally {
+                isLoading = false
+            }
         }
     }
 
@@ -84,12 +117,12 @@ fun LoginScreen(
         Text("🍎", style = MaterialTheme.typography.displayLarge)
         Spacer(Modifier.height(8.dp))
         Text(
-            "FruitLetter",
+            "FruitIn",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
         Text(
-            "Sign up to the fruitiest newsletter",
+            "Pre-register for the fruitiest social media platform",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -98,7 +131,7 @@ fun LoginScreen(
 
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it; loginSuccess = false },
+            onValueChange = { email = it; clearResult() },
             label = { Text("Email") },
             singleLine = true,
             isError = emailTouched && emailError != null,
@@ -111,15 +144,34 @@ fun LoginScreen(
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                // Mark as touched when focus leaves the field after being focused.
                 .onFocusChanged { if (!it.isFocused && email.isNotEmpty()) emailTouched = true }
         )
 
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(
+            value = username,
+            onValueChange = { username = it; clearResult() },
+            label = { Text("Username") },
+            singleLine = true,
+            isError = usernameTouched && usernameError != null,
+            supportingText = {
+                if (usernameTouched && usernameError != null) Text(usernameError)
+            },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Next
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .onFocusChanged { if (!it.isFocused && username.isNotEmpty()) usernameTouched = true }
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedTextField(
             value = password,
-            onValueChange = { password = it; loginSuccess = false },
+            onValueChange = { password = it; clearResult() },
             label = { Text("Password") },
             singleLine = true,
             isError = passwordTouched && passwordError != null,
@@ -159,14 +211,19 @@ fun LoginScreen(
             }
         }
 
-        if (loginSuccess) {
+        if (signUpSuccess) {
             Spacer(Modifier.height(16.dp))
             Text(
-                "Sign up successful! Welcome, ${email.trim()}",
+                "Sign up successful! Welcome, ${username.trim()}",
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold
             )
+        }
+
+        errorMessage?.let {
+            Spacer(Modifier.height(16.dp))
+            Text(it, color = MaterialTheme.colorScheme.error)
         }
     }
 }

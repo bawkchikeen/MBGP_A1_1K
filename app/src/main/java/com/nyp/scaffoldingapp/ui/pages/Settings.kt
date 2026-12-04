@@ -41,7 +41,6 @@ object AppSettings {
     var darkMode by mutableStateOf(false)
     var dynamicColor by mutableStateOf(false)
     var textScale by mutableStateOf(1f)
-    var notifications by mutableStateOf(true)
 }
 
 @Composable
@@ -111,15 +110,6 @@ fun Page5(modifier: Modifier = Modifier) {
             )
             Text("150%")
         }
-        Spacer(Modifier.height(24.dp))
-
-        Text("General", style = MaterialTheme.typography.titleLarge)
-        HorizontalDivider(Modifier.padding(vertical = 8.dp))
-        SettingSwitchRow(
-            label = "Notifications",
-            checked = AppSettings.notifications,
-            onCheckedChange = { AppSettings.notifications = it }
-        )
     }
 }
 

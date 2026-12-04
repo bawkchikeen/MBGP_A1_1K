@@ -40,11 +40,11 @@ enum class Tab(
     val vector: ImageVector? = null
 ) {
     PAGE1("Fruit Of The Day", R.drawable.ic_home),
-    PAGE2("2", R.drawable.ic_email),
+    PAGE2("Fruit Rankings", R.drawable.ic_list),
     PAGE3("3", R.drawable.ic_list),
     PAGE4("4", R.drawable.ic_star),
     PAGE5("Settings", vector = Icons.Default.Settings),
-    PAGE6("FruitLetter", R.drawable.ic_email)
+    PAGE6("Pre-register", R.drawable.ic_email)
 }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
