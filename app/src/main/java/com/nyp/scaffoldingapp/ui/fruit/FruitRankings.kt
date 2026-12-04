@@ -126,7 +126,7 @@ private fun RankingRow(
                 modifier = Modifier.width(48.dp)
             )
 
-            Text(fruitEmoji(fruit.name), style = MaterialTheme.typography.headlineMedium)
+            Text(fruit.emoji, style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.width(12.dp))
 
             Column(modifier = Modifier.weight(1f)) {
@@ -189,15 +189,4 @@ fun FruitApp() {
             )
         }
     }
-}
-
-// Same emoji mapping as FruitCard. Move FruitCard to use this too so there is one copy.
-internal fun fruitEmoji(name: String): String = when (name) {
-    "Strawberry" -> "🍓"
-    "Mango" -> "🥭"
-    "Watermelon" -> "🍉"
-    "Pineapple" -> "🍍"
-    "Apple" -> "🍎"
-    "Dragon Fruit" -> "🐉"
-    else -> "🍇"
 }

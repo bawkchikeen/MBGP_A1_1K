@@ -96,8 +96,8 @@ object FruitApi
         fruitId: Int,
         date: String,
         vote: String
-    ) = withContext(Dispatchers.IO) {
-
+    ) = withContext(Dispatchers.IO)
+    {
         val connection = (URL("$ENDPOINT/votes").openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = TIMEOUT_MS
@@ -122,12 +122,51 @@ object FruitApi
             if (responseCode !in 200..299) {
                 throw Exception("Vote submission failed: HTTP $responseCode")
             }
-
         }
         finally
         {
             connection.disconnect()
         }
     }
+
+    suspend fun submitComment(
+        userId: String,
+        fruitId: Int,
+        username: String,
+        text: String
+    ) = withContext(Dispatchers.IO) {
+
+        val connection = (URL("$ENDPOINT/comments").openConnection() as HttpURLConnection).apply{
+            requestMethod = "POST"
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+            setRequestProperty("Content-Type", "application/json")
+            doOutput = true
+        }
+
+        try {
+            val jsonBody = JSONObject().apply {
+                put("userId", userId)
+                put("fruitId", fruitId)
+                put("username", username)
+                put("text", text)
+            }
+
+            connection.outputStream.use { output ->
+                output.write(jsonBody.toString().toByteArray(Charsets.UTF_8))
+            }
+
+            val responseCode = connection.responseCode
+
+            if (responseCode !in 200..299) {
+                throw Exception("Comment submission failed: HTTP $responseCode")
+            }
+        }
+        finally
+        {
+            connection.disconnect()
+        }
+    }
+
 
 }
