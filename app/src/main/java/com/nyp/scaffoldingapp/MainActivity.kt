@@ -44,9 +44,8 @@ enum class Tab(
     PAGE1("Fruit Of The Day", R.drawable.ic_star),
     PAGE2("Fruit Rankings", R.drawable.ic_list),
     PAGE3("Fruit Forums", R.drawable.ic_home),
-    PAGE4("4", R.drawable.ic_star),
+    PAGE4("Pre-register", R.drawable.ic_email),
     PAGE5("Settings", vector = Icons.Default.Settings),
-    PAGE6("FruitLetter", R.drawable.ic_email)
 }
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -135,9 +134,8 @@ fun AppScaffold() {
                         }
                     }
                     Tab.PAGE3 -> ForumScreen(viewModel = forumViewModel)
-                    Tab.PAGE4 -> Page4()
+                    Tab.PAGE4 -> LoginScreen()
                     Tab.PAGE5 -> Page5()
-                    Tab.PAGE6 -> LoginScreen()
                 }
             }
         }

@@ -167,4 +167,35 @@ object FruitApi
             connection.disconnect()
         }
     }
+
+    suspend fun submitSignUp(
+        username: String,
+        email: String,
+        password: String
+    ) = withContext(Dispatchers.IO) {
+        val connection = (URL("$ENDPOINT/signup").openConnection() as HttpURLConnection).apply{
+            requestMethod = "POST"
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+            setRequestProperty("Content-Type", "application/json")
+            doOutput = true
+        }
+        try {
+            val jsonBody = JSONObject().apply {
+                put("username", username)
+                put("email", email)
+                put("password", password)
+            }
+            connection.outputStream.use { it.write(jsonBody.toString().toByteArray(Charsets.UTF_8)) }
+
+            val responseCode = connection.responseCode
+            if (responseCode !in 200..299) {
+                throw Exception("Sign up failed: HTTP $responseCode")
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+
 }

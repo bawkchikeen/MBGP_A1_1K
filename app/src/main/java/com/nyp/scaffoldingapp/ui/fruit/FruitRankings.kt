@@ -31,18 +31,6 @@ fun FruitRankings(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        Text(
-            "FruitForum",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        Text(
-            "Fruit of the Day",
-            style = MaterialTheme.typography.headlineSmall
-        )
         HorizontalDivider(Modifier.padding(vertical = 16.dp))
 
         when (val current = state) {
